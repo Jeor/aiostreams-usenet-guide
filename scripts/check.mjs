@@ -9,7 +9,7 @@ for(const page of pages){
   const html=await readFile(resolve(root,page),'utf8');
   assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,`${page}: one h1`);
   assert.ok(html.includes('<html lang="en" data-theme="dark">'),`${page}: document language`);
-  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,`${page}: duplicate IDs`);
   assert.ok(!html.includes('{{SETTINGS}}'),`${page}: unresolved template`);
   cache.set(resolve(root,page),{html,ids});

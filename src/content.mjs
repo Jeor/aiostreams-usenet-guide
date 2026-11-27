@@ -1,3 +1,5 @@
+import {providerMapChapter} from './provider-page.mjs';
+export const referencePages = [providerMapChapter];
 export const source = {
   intro: 'https://aiostreams.org/getting-started/',
   usenet: 'https://aiostreams.org/guides/usenet/',
@@ -103,6 +105,7 @@ export const chapters = [
       ${cite(['usenet', 'Built-in engine setup'], ['deploy', 'Instance configuration'])}
       <h2 id="backup-providers">Add another provider for a reason</h2>
       <p>A different backbone can supply articles missing on your primary. Two brands on the same backbone can overlap heavily. Confirm the current backbone and account terms with the providers before choosing a second subscription.</p>
+      <p>Use the <a href="provider-map.html">provider and backbone map</a> to look up reported relationships, bundled services, and cases where sources disagree.</p>
       ${tradeoff('A backup on a different backbone may rescue an incomplete release. Mark a metered block account as Backup so it is used after primary providers fail to deliver.', 'Every fallback can add work and waiting. Block accounts consume paid data when used. More providers do not guarantee a complete release.')}
       <p>Lower numeric priority is preferred. Equal priorities form a group that shares load; Backup applies to that group. Use separate priority groups when you want a predictable primary/fill arrangement.</p>
       <p>Backups can also be used when primary providers fail with connection or transfer errors. A metered backup may therefore use data during an outage, even when the articles still exist on the primary.</p>

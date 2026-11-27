@@ -98,7 +98,8 @@ function revealAnchor() {
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const target = document.getElementById(id);
-  if (!target?.matches('[data-setting]')) return;
+  if (!target?.matches('[data-setting], [data-provider]')) return;
+  if (target.matches('[data-provider]') && target.hidden) document.dispatchEvent(new Event('reveal-provider'));
   const query = document.querySelector('#settings-query');
   if (query) { query.value = ''; query.dispatchEvent(new Event('input')); }
   target.hidden = false;
@@ -109,6 +110,11 @@ function revealAnchor() {
   });
 }
 addEventListener('hashchange', revealAnchor);
+document.addEventListener('click', event => {
+  const link=event.target.closest('a');
+  if(!link||!link.hash||link.pathname!==location.pathname||link.hash!==location.hash)return;
+  if(document.getElementById(link.hash.slice(1))?.matches('[data-provider]'))revealAnchor();
+});
 document.querySelector('.mobile-toc nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) document.querySelector('.mobile-toc').open = false;
 });
@@ -169,6 +175,7 @@ if(filter){
   filter.addEventListener('input',update);update();
 }
 revealAnchor();
+if(document.querySelector('.backbone-map')) import('./provider-map.mjs').then(revealAnchor);
 
 // Native closed details should be readable in a printout, then return to their prior state.
 let closedBeforePrint=[];
