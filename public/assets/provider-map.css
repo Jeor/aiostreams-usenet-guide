@@ -141,3 +141,5 @@ body[data-chapter="provider-map"] .lead{max-width:63ch;margin-bottom:28px}
  .evidence-label{flex-basis:100%;text-align:left}.provider-foot span{margin-left:0;width:100%}.provider-foot a{min-height:44px;display:flex;align-items:center}
 }
 @media print{.network-lens,.map-next-step,.index-search,.backup-pairings{display:none!important}.network-group[hidden],[data-map-node][hidden]{display:block!important}.network-group,.provider-entry{break-inside:avoid}.reference-fold{break-inside:auto}.network-providers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.lens-selectors:has(#comparison-field[hidden]){grid-template-columns:1fr}.lens-selectors [hidden]{display:none!important}#jump-backups{font-weight:600;font-size:13px;margin-right:auto;min-height:44px;align-content:center}.map-next-step[hidden]{display:none}

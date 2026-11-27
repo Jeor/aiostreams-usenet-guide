@@ -58,3 +58,7 @@ Inspected the six supplied captures in .impeccable/review/: lens-pair.jpg, lens-
 The latest reviewer verdict scores both reported fixes resolved: anchor targets clear the header and filtered counts describe the visible subset. Its ship disposition applies to those two fixes only. Source inspection agrees with the corrections; this documentation pass did not rerun the browser or claim a broader review verdict.
 
 The supplied lens-detect.json contains 71 advisories and zero primary findings: 66 size, three color, and two radius advisories. Existing flow-diagram colors and 3px keyboard/pipeline radii are not fully enumerated in the shared token catalog; local text-size variations also remain advisory. These were neither repaired nor promoted into global rules. All 34 documented palette values still match the stylesheet. Shared design files were preserved byte-for-byte; only this surface brief changed.
+
+## Task-flow refinement
+
+The opening explains provider versus backbone and asks only for the current provider. Comparison appears after selection; changing the primary clears the previous comparison. A suggested-backups jump connects the result to the next action. Setup guidance appears after selection. The full index and sources remain available.

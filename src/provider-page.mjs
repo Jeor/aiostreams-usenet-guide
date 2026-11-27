@@ -15,32 +15,32 @@ const providerOptions='<option value="">Choose a provider</option>'+providers.ma
 
 
 export const providerMapChapter={
- id:'provider-map',nav:'Provider & backbone map',title:'Look past the provider name.',time:'Reference',kind:'reference',
- description:'See which networks sit behind your Usenet account—and check a backup before adding it to AIOStreams.',
+ id:'provider-map',nav:'Provider & backbone map',title:'Find a backup on another network.',time:'Reference',kind:'reference',
+ description:'Choose your current provider, see its backbone, and compare backup options before adding another account.',
  body:`
- <h2 id="map">Find your provider</h2>
+ <h2 id="map">Choose your current provider</h2><p class="section-intro">Your provider is the brand you pay. Its backbone is the network behind the service. Two brands can use the same backbone.</p>
  <section class="network-lens" aria-label="Provider connection explorer">
    <div class="lens-selectors" id="compare">
      <label for="compare-first">Your provider<select id="compare-first" disabled>${providerOptions}</select></label>
-     <label for="compare-second">Compare with <span>optional</span><select id="compare-second" disabled>${providerOptions}</select></label>
+     <label for="compare-second" id="comparison-field" hidden>Compare another provider <span>optional</span><select id="compare-second" disabled>${providerOptions}</select></label>
    </div>
    <div id="connection-board" class="connection-board">
      <div class="lens-empty"><div class="empty-route" aria-hidden="true"><span>Your provider</span><i></i><span>Its network</span><i></i><span>Other brands</span></div><h3>Different names can lead to the same network.</h3><p>Pick your provider to see its connections. Add another to check where they overlap.</p><button type="button" class="example-button js-only" id="show-example">See an example: Frugal + Blocknews ${chevron}</button></div>
    </div>
    <div id="provider-comparison" class="comparison-result" aria-live="polite" hidden></div>
    <div id="network-neighbors" class="network-neighbors" hidden></div>
-   <div class="lens-footer"><span>Based on reported relationships</span><a href="#how-to-read">What the lines mean</a><button type="button" class="text-button js-only" id="reset-comparison" hidden>Start over</button></div>
+   <div class="lens-footer"><a id="jump-backups" href="#backup-pairings" hidden>See suggested backups</a><span>Based on reported relationships</span><a href="#how-to-read">What the lines mean</a><button type="button" class="text-button js-only" id="reset-comparison" hidden>Start over</button></div>
    <noscript><p class="no-script-note">Enable JavaScript for the connection view, or use the complete backbone index and provider evidence below.</p></noscript>
  </section>
  <section id="backup-pairings" class="backup-pairings" aria-label="Suggested backup blocks" hidden></section>
  <div class="map-next-step"><div><strong>Using a metered block in AIOStreams?</strong><p>Put it in a separate, less-preferred priority group and enable Backup. It can then be used after primary providers fail to deliver.</p></div><a href="provider.html#backup-providers">Set up your providers ${chevron}</a></div>
- <h2 id="browse">Browse by backbone</h2>
+ <h2 id="browse">Browse all backbones</h2>
  <p class="section-intro">Open a network to see its providers. Select a name to bring its connections into view.</p>
  <div class="index-search js-only"><label for="provider-query">Find a provider or network</label><input type="search" id="provider-query" placeholder="Search 65 providers…" autocomplete="off"><p id="provider-count" role="status">All ${networks.length} network labels</p></div>
  <div class="backbone-map">${networkRows}</div>
  <p id="map-empty" class="index-empty" hidden>No matches. Try another name or <button type="button" class="text-button" id="clear-index">clear the search</button>.</p>
  <p class="index-footnote">A provider may appear under several labels because of bundles or disputed mappings. These are not ${networks.length} independent archives.</p>
- <h2 id="provider-directory">Evidence, when you need it</h2>
+ <h2 id="provider-directory">Check sources & details</h2>
  <p class="section-intro">The connection view uses the same reviewed data as the details below.</p>
  <details class="reference-fold" id="all-provider-evidence"><summary><span><strong>Provider notes & sources</strong><small>Individual connections, plan extras, and disagreements</small></span>${chevron}</summary><div class="reference-body"><p class="small">“Provider stated” means an operator published the relationship. “Community mapped” means a map lists it without direct confirmation in this review. Mixed entries carry the more cautious label.</p><div class="provider-directory">${providerDetails}</div></div></details>
  <details class="reference-fold" id="how-to-read"><summary><span><strong>How to read the connections</strong><small>Backbones, ownership, and the limits of the map</small></span>${chevron}</summary><div class="reference-body">

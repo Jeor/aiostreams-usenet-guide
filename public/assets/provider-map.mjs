@@ -23,11 +23,15 @@ function renderBackups(primary){
   if(!primary)return;
   const plans=suggestBackups(primary.id);
   const row=plan=>'<li><div><strong>'+esc(plan.name)+'</strong><span>'+esc(names(plan.networks))+'</span><p>'+esc(plan.note)+'</p></div><div class="backup-actions"><button type="button" data-compare-provider="'+plan.provider+'" aria-label="Compare '+esc(primary.name)+' with '+esc(plan.name)+'">Compare</button><a href="'+esc(plan.url)+'">Block plans ↗</a></div></li>';
-  section.innerHTML='<h3>Backup blocks for '+esc(primary.name)+'</h3><p class="backup-intro">These options use a different listed network. We exclude your provider’s mapped extras and alternative assignments too.</p>'+(plans.length?'<ul class="backup-options">'+plans.slice(0,2).map(row).join('')+'</ul>':'<p>No non-overlapping option was found in this shortlist. Check your included accounts before adding another.</p>')+(plans.length>2?'<details class="more-backups"><summary>'+ (plans.length-2)+' more '+(plans.length===3?'option':'options')+'</summary><ul class="backup-options">'+plans.slice(2).map(row).join('')+'</ul></details>':'')+(plans.some(p=>p.uncertain)?'<p class="backup-caution">Your provider has disputed mappings. These suggestions avoid the reported alternatives, but confirm the relationship before buying.</p>':'')+'<details class="pairing-method"><summary>Why these pairings?</summary><p>This shortlist checks network overlap, not price or measured completion. Options are alphabetical, from four providers with published block plans. No shared label is a useful starting point, not proof of independent storage. A missing candidate may already be in your bundle.</p><p>Start with a trial or a small block and test a release that fails on your primary. Check current terms before buying. Plans reviewed November 27, 2026.</p><p>Plan sources: <a href="https://blocknews.net/faqs/">Blocknews</a> · <a href="https://usenet.farm/">Usenet.Farm</a> · <a href="https://www.usenetexpress.com/">UsenetExpress</a> · <a href="https://www.vipernews.com/">ViperNews</a>.</p></details>';
+  section.innerHTML='<h3>Suggested backup blocks for '+esc(primary.name)+'</h3><p class="backup-intro">These options use a different listed network. We exclude your provider’s mapped extras and alternative assignments too.</p>'+(plans.length?'<ul class="backup-options">'+plans.slice(0,2).map(row).join('')+'</ul>':'<p>No non-overlapping option was found in this shortlist. Check your included accounts before adding another.</p>')+(plans.length>2?'<details class="more-backups"><summary>'+ (plans.length-2)+' more '+(plans.length===3?'option':'options')+'</summary><ul class="backup-options">'+plans.slice(2).map(row).join('')+'</ul></details>':'')+(plans.some(p=>p.uncertain)?'<p class="backup-caution">Your provider has disputed mappings. These suggestions avoid the reported alternatives, but confirm the relationship before buying.</p>':'')+'<details class="pairing-method"><summary>Why these pairings?</summary><p>This shortlist checks network overlap, not price or measured completion. Options are alphabetical, from four providers with published block plans. No shared label is a useful starting point, not proof of independent storage. A missing candidate may already be in your bundle.</p><p>Start with a trial or a small block and test a release that fails on your primary. Check current terms before buying. Plans reviewed November 27, 2026.</p><p>Plan sources: <a href="https://blocknews.net/faqs/">Blocknews</a> · <a href="https://usenet.farm/">Usenet.Farm</a> · <a href="https://www.usenetexpress.com/">UsenetExpress</a> · <a href="https://www.vipernews.com/">ViperNews</a>.</p></details>';
 }
 function render(){
   const a=provider(first.value),b=provider(second.value);
   renderBackups(a);
+  $('#comparison-field').hidden=!a;
+  second.disabled=!a;
+  $('#jump-backups').hidden=!a;
+  document.querySelector('.map-next-step').hidden=!a;
   $('#reset-comparison').hidden=!a&&!b;
   if(!a){board.innerHTML=initialBoard;output.hidden=true;neighbors.hidden=true;return;}
   const rows=connectionRows(a.id,b?.id);
@@ -41,7 +45,7 @@ function render(){
     const main=a.links.filter(l=>l.role==='main'&&l.evidence!=='conflict');
     if(a.links.some(l=>l.evidence==='conflict')){title='The sources disagree on this provider.';description='The marked lines are competing descriptions of the same service. Ask the provider about current shared storage if that affects your backup choice.';}
     else if(!main.length){title='Your plan determines the connections.';description='This provider lists selectable or bundled services. Check which accounts and endpoints your plan actually includes.';}
-    else {title=main.length===1?names(main.map(l=>l.network))+' is the listed main network.':'These are the listed main networks.';description=a.links.some(l=>l.role==='bundle')?'The extra connection depends on your plan. Check its activation and allowance before counting it.':'Choose a second provider to check whether it shares this network.';}
+    else {title=main.length===1?names(main.map(l=>l.network))+' is the listed main network.':'These are the listed main networks.';description=a.links.some(l=>l.role==='bundle')?'The extra connection depends on your plan. Check its activation and allowance before counting it.':'See the suggested backups below, or choose another provider above to compare.';}
   }else if(result.state==='same'){title='You selected the same provider twice.';description='Choose a different second provider to check its network connections.';}
   else if(result.uncertain){title='This pairing needs a closer look.';description='At least one provider has conflicting network assignments. These sources cannot establish whether the main archives are independent.';}
   else if(result.state==='conditional'){title='Check the networks included in your plan.';description='At least one entry lists selectable or bundled services without a single main network. Your specific accounts determine the overlap.';}
@@ -59,7 +63,8 @@ function render(){
   neighbors.hidden=!!b||!peers.length;
   neighbors.innerHTML=neighbors.hidden?'':'<details><summary>Other brands on the same listed main network</summary><div>'+peers.slice(0,4).map(p=>'<button type="button" data-compare-provider="'+p.id+'">'+esc(p.name)+'</button>').join('')+'</div></details>';
 }
-for(const field of [first,second]){field.disabled=false;field.addEventListener('change',()=>{
+for(const field of [first,second]){field.disabled=field===second;field.addEventListener('change',()=>{
+  if(field===first)second.value='';
   // A comparison selected first becomes the initial lookup, avoiding an empty result.
   if(!first.value&&second.value){first.value=second.value;second.value='';}
   render();
