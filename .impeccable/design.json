@@ -1,12 +1,267 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T21:08:10.176Z",
+  "generatedAt": "2026-11-27T22:14:02.337Z",
   "title": "Design System: AIOStreams Usenet guide",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Warm Paper",
+        "displayName": "Deep Forest Canvas",
+        "canonical": "#141d19",
+        "tonalRamp": [
+          "oklch(15.00% 0.01526 166.03)",
+          "oklch(26.43% 0.01526 166.03)",
+          "oklch(37.86% 0.01526 166.03)",
+          "oklch(49.29% 0.01526 166.03)",
+          "oklch(60.71% 0.01526 166.03)",
+          "oklch(72.14% 0.01526 166.03)",
+          "oklch(83.57% 0.01526 166.03)",
+          "oklch(95.00% 0.01526 166.03)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Raised Forest Surface",
+        "canonical": "#1b2721",
+        "tonalRamp": [
+          "oklch(15.00% 0.02012 162.91)",
+          "oklch(26.43% 0.02012 162.91)",
+          "oklch(37.86% 0.02012 162.91)",
+          "oklch(49.29% 0.02012 162.91)",
+          "oklch(60.71% 0.02012 162.91)",
+          "oklch(72.14% 0.02012 162.91)",
+          "oklch(83.57% 0.02012 162.91)",
+          "oklch(95.00% 0.02012 162.91)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Off-White Ink",
+        "canonical": "#ebece3",
+        "tonalRamp": [
+          "oklch(15.00% 0.01201 111.76)",
+          "oklch(26.43% 0.01201 111.76)",
+          "oklch(37.86% 0.01201 111.76)",
+          "oklch(49.29% 0.01201 111.76)",
+          "oklch(60.71% 0.01201 111.76)",
+          "oklch(72.14% 0.01201 111.76)",
+          "oklch(83.57% 0.01201 111.76)",
+          "oklch(95.00% 0.01201 111.76)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet Sage Text",
+        "canonical": "#acb9b0",
+        "tonalRamp": [
+          "oklch(15.00% 0.01915 155.70)",
+          "oklch(26.43% 0.01915 155.70)",
+          "oklch(37.86% 0.01915 155.70)",
+          "oklch(49.29% 0.01915 155.70)",
+          "oklch(60.71% 0.01915 155.70)",
+          "oklch(72.14% 0.01915 155.70)",
+          "oklch(83.57% 0.01915 155.70)",
+          "oklch(95.00% 0.01915 155.70)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Pale Sage Accent",
+        "canonical": "#9bceaa",
+        "tonalRamp": [
+          "oklch(15.00% 0.07349 153.77)",
+          "oklch(26.43% 0.07349 153.77)",
+          "oklch(37.86% 0.07349 153.77)",
+          "oklch(49.29% 0.07349 153.77)",
+          "oklch(60.71% 0.07349 153.77)",
+          "oklch(72.14% 0.07349 153.77)",
+          "oklch(83.57% 0.07349 153.77)",
+          "oklch(95.00% 0.07349 153.77)"
+        ]
+      },
+      "soft": {
+        "role": "primary",
+        "displayName": "Forest Tint",
+        "canonical": "#263c2f",
+        "tonalRamp": [
+          "oklch(15.00% 0.03619 157.80)",
+          "oklch(26.43% 0.03619 157.80)",
+          "oklch(37.86% 0.03619 157.80)",
+          "oklch(49.29% 0.03619 157.80)",
+          "oklch(60.71% 0.03619 157.80)",
+          "oklch(72.14% 0.03619 157.80)",
+          "oklch(83.57% 0.03619 157.80)",
+          "oklch(95.00% 0.03619 157.80)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Forest Rule",
+        "canonical": "#36483e",
+        "tonalRamp": [
+          "oklch(15.00% 0.02845 160.37)",
+          "oklch(26.43% 0.02845 160.37)",
+          "oklch(37.86% 0.02845 160.37)",
+          "oklch(49.29% 0.02845 160.37)",
+          "oklch(60.71% 0.02845 160.37)",
+          "oklch(72.14% 0.02845 160.37)",
+          "oklch(83.57% 0.02845 160.37)",
+          "oklch(95.00% 0.02845 160.37)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Warm Sand Caution",
+        "canonical": "#e0bb7b",
+        "tonalRamp": [
+          "oklch(15.00% 0.09218 80.57)",
+          "oklch(26.43% 0.09218 80.57)",
+          "oklch(37.86% 0.09218 80.57)",
+          "oklch(49.29% 0.09218 80.57)",
+          "oklch(60.71% 0.09218 80.57)",
+          "oklch(72.14% 0.09218 80.57)",
+          "oklch(83.57% 0.09218 80.57)",
+          "oklch(95.00% 0.09218 80.57)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Apricot Focus",
+        "canonical": "#f0bd82",
+        "tonalRamp": [
+          "oklch(15.00% 0.09567 69.96)",
+          "oklch(26.43% 0.09567 69.96)",
+          "oklch(37.86% 0.09567 69.96)",
+          "oklch(49.29% 0.09567 69.96)",
+          "oklch(60.71% 0.09567 69.96)",
+          "oklch(72.14% 0.09567 69.96)",
+          "oklch(83.57% 0.09567 69.96)",
+          "oklch(95.00% 0.09567 69.96)"
+        ]
+      },
+      "strong-line": {
+        "role": "neutral",
+        "displayName": "Sage Control Rule",
+        "canonical": "#648271",
+        "tonalRamp": [
+          "oklch(15.00% 0.04308 159.86)",
+          "oklch(26.43% 0.04308 159.86)",
+          "oklch(37.86% 0.04308 159.86)",
+          "oklch(49.29% 0.04308 159.86)",
+          "oklch(60.71% 0.04308 159.86)",
+          "oklch(72.14% 0.04308 159.86)",
+          "oklch(83.57% 0.04308 159.86)",
+          "oklch(95.00% 0.04308 159.86)"
+        ]
+      },
+      "hover": {
+        "role": "primary",
+        "displayName": "Light Sage Link Hover",
+        "canonical": "#bce4c5",
+        "tonalRamp": [
+          "oklch(15.00% 0.05948 151.79)",
+          "oklch(26.43% 0.05948 151.79)",
+          "oklch(37.86% 0.05948 151.79)",
+          "oklch(49.29% 0.05948 151.79)",
+          "oklch(60.71% 0.05948 151.79)",
+          "oklch(72.14% 0.05948 151.79)",
+          "oklch(83.57% 0.05948 151.79)",
+          "oklch(95.00% 0.05948 151.79)"
+        ]
+      },
+      "button-ink": {
+        "role": "primary",
+        "displayName": "Deep Forest Button Ink",
+        "canonical": "#102219",
+        "tonalRamp": [
+          "oklch(15.00% 0.02987 161.11)",
+          "oklch(26.43% 0.02987 161.11)",
+          "oklch(37.86% 0.02987 161.11)",
+          "oklch(49.29% 0.02987 161.11)",
+          "oklch(60.71% 0.02987 161.11)",
+          "oklch(72.14% 0.02987 161.11)",
+          "oklch(83.57% 0.02987 161.11)",
+          "oklch(95.00% 0.02987 161.11)"
+        ]
+      },
+      "button-hover": {
+        "role": "primary",
+        "displayName": "Light Sage Button Hover",
+        "canonical": "#b3dfbf",
+        "tonalRamp": [
+          "oklch(15.00% 0.06361 153.37)",
+          "oklch(26.43% 0.06361 153.37)",
+          "oklch(37.86% 0.06361 153.37)",
+          "oklch(49.29% 0.06361 153.37)",
+          "oklch(60.71% 0.06361 153.37)",
+          "oklch(72.14% 0.06361 153.37)",
+          "oklch(83.57% 0.06361 153.37)",
+          "oklch(95.00% 0.06361 153.37)"
+        ]
+      },
+      "code": {
+        "role": "neutral",
+        "displayName": "Code Forest",
+        "canonical": "#26362d",
+        "tonalRamp": [
+          "oklch(15.00% 0.02653 159.77)",
+          "oklch(26.43% 0.02653 159.77)",
+          "oklch(37.86% 0.02653 159.77)",
+          "oklch(49.29% 0.02653 159.77)",
+          "oklch(60.71% 0.02653 159.77)",
+          "oklch(72.14% 0.02653 159.77)",
+          "oklch(83.57% 0.02653 159.77)",
+          "oklch(95.00% 0.02653 159.77)"
+        ]
+      },
+      "note": {
+        "role": "neutral",
+        "displayName": "Olive Forest Note",
+        "canonical": "#242f25",
+        "tonalRamp": [
+          "oklch(15.00% 0.02346 147.39)",
+          "oklch(26.43% 0.02346 147.39)",
+          "oklch(37.86% 0.02346 147.39)",
+          "oklch(49.29% 0.02346 147.39)",
+          "oklch(60.71% 0.02346 147.39)",
+          "oklch(72.14% 0.02346 147.39)",
+          "oklch(83.57% 0.02346 147.39)",
+          "oklch(95.00% 0.02346 147.39)"
+        ]
+      },
+      "error": {
+        "role": "secondary",
+        "displayName": "Soft Coral Error",
+        "canonical": "#ffb5a5",
+        "tonalRamp": [
+          "oklch(15.00% 0.08981 32.59)",
+          "oklch(26.43% 0.08981 32.59)",
+          "oklch(37.86% 0.08981 32.59)",
+          "oklch(49.29% 0.08981 32.59)",
+          "oklch(60.71% 0.08981 32.59)",
+          "oklch(72.14% 0.08981 32.59)",
+          "oklch(83.57% 0.08981 32.59)",
+          "oklch(95.00% 0.08981 32.59)"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Selected Forest",
+        "canonical": "#365740",
+        "tonalRamp": [
+          "oklch(15.00% 0.05453 153.19)",
+          "oklch(26.43% 0.05453 153.19)",
+          "oklch(37.86% 0.05453 153.19)",
+          "oklch(49.29% 0.05453 153.19)",
+          "oklch(60.71% 0.05453 153.19)",
+          "oklch(72.14% 0.05453 153.19)",
+          "oklch(83.57% 0.05453 153.19)",
+          "oklch(95.00% 0.05453 153.19)"
+        ]
+      },
+      "light-paper": {
+        "role": "neutral",
+        "displayName": "Light · Warm Paper",
         "canonical": "#f7f6f0",
         "tonalRamp": [
           "oklch(15.00% 0.00801 98.88)",
@@ -19,10 +274,10 @@
           "oklch(95.00% 0.00801 98.88)"
         ]
       },
-      "surface": {
+      "light-surface": {
         "role": "neutral",
-        "displayName": "White Surface",
-        "canonical": "#ffffff",
+        "displayName": "Light · White Surface",
+        "canonical": "#fff",
         "tonalRamp": [
           "oklch(15.00% 0.00000 0.00)",
           "oklch(26.43% 0.00000 0.00)",
@@ -34,9 +289,9 @@
           "oklch(95.00% 0.00000 0.00)"
         ]
       },
-      "ink": {
+      "light-ink": {
         "role": "neutral",
-        "displayName": "Deep Green Ink",
+        "displayName": "Light · Deep Green Ink",
         "canonical": "#202c29",
         "tonalRamp": [
           "oklch(15.00% 0.01735 177.97)",
@@ -49,9 +304,9 @@
           "oklch(95.00% 0.01735 177.97)"
         ]
       },
-      "muted": {
+      "light-muted": {
         "role": "neutral",
-        "displayName": "Quiet Sage Ink",
+        "displayName": "Light · Quiet Sage Ink",
         "canonical": "#5c6862",
         "tonalRamp": [
           "oklch(15.00% 0.01742 164.21)",
@@ -64,9 +319,9 @@
           "oklch(95.00% 0.01742 164.21)"
         ]
       },
-      "accent": {
+      "light-accent": {
         "role": "primary",
-        "displayName": "Forest Green",
+        "displayName": "Light · Forest Green",
         "canonical": "#245c46",
         "tonalRamp": [
           "oklch(15.00% 0.06996 164.66)",
@@ -79,9 +334,9 @@
           "oklch(95.00% 0.06996 164.66)"
         ]
       },
-      "soft": {
+      "light-soft": {
         "role": "primary",
-        "displayName": "Pale Sage",
+        "displayName": "Light · Pale Sage",
         "canonical": "#e5ede5",
         "tonalRamp": [
           "oklch(15.00% 0.01362 145.47)",
@@ -94,9 +349,9 @@
           "oklch(95.00% 0.01362 145.47)"
         ]
       },
-      "line": {
+      "light-line": {
         "role": "neutral",
-        "displayName": "Pale Sage Rule",
+        "displayName": "Light · Pale Sage Rule",
         "canonical": "#dce1d9",
         "tonalRamp": [
           "oklch(15.00% 0.01200 133.38)",
@@ -109,9 +364,9 @@
           "oklch(95.00% 0.01200 133.38)"
         ]
       },
-      "warning": {
+      "light-warning": {
         "role": "secondary",
-        "displayName": "Ochre Caution",
+        "displayName": "Light · Ochre Caution",
         "canonical": "#7a5017",
         "tonalRamp": [
           "oklch(15.00% 0.08979 69.77)",
@@ -124,9 +379,9 @@
           "oklch(95.00% 0.08979 69.77)"
         ]
       },
-      "focus": {
+      "light-focus": {
         "role": "secondary",
-        "displayName": "Burnt Clay Focus",
+        "displayName": "Light · Burnt Clay Focus",
         "canonical": "#a55325",
         "tonalRamp": [
           "oklch(15.00% 0.12298 47.15)",
@@ -137,6 +392,126 @@
           "oklch(72.14% 0.12298 47.15)",
           "oklch(83.57% 0.12298 47.15)",
           "oklch(95.00% 0.12298 47.15)"
+        ]
+      },
+      "light-strong-line": {
+        "role": "neutral",
+        "displayName": "Light · Sage Control Rule",
+        "canonical": "#8b9b8b",
+        "tonalRamp": [
+          "oklch(15.00% 0.02952 145.24)",
+          "oklch(26.43% 0.02952 145.24)",
+          "oklch(37.86% 0.02952 145.24)",
+          "oklch(49.29% 0.02952 145.24)",
+          "oklch(60.71% 0.02952 145.24)",
+          "oklch(72.14% 0.02952 145.24)",
+          "oklch(83.57% 0.02952 145.24)",
+          "oklch(95.00% 0.02952 145.24)"
+        ]
+      },
+      "light-hover": {
+        "role": "primary",
+        "displayName": "Light · Deep Forest Link Hover",
+        "canonical": "#143f2d",
+        "tonalRamp": [
+          "oklch(15.00% 0.05764 162.68)",
+          "oklch(26.43% 0.05764 162.68)",
+          "oklch(37.86% 0.05764 162.68)",
+          "oklch(49.29% 0.05764 162.68)",
+          "oklch(60.71% 0.05764 162.68)",
+          "oklch(72.14% 0.05764 162.68)",
+          "oklch(83.57% 0.05764 162.68)",
+          "oklch(95.00% 0.05764 162.68)"
+        ]
+      },
+      "light-button-ink": {
+        "role": "primary",
+        "displayName": "Light · White Button Ink",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "light-button-hover": {
+        "role": "primary",
+        "displayName": "Light · Deep Forest Button Hover",
+        "canonical": "#194b37",
+        "tonalRamp": [
+          "oklch(15.00% 0.06412 163.70)",
+          "oklch(26.43% 0.06412 163.70)",
+          "oklch(37.86% 0.06412 163.70)",
+          "oklch(49.29% 0.06412 163.70)",
+          "oklch(60.71% 0.06412 163.70)",
+          "oklch(72.14% 0.06412 163.70)",
+          "oklch(83.57% 0.06412 163.70)",
+          "oklch(95.00% 0.06412 163.70)"
+        ]
+      },
+      "light-code": {
+        "role": "neutral",
+        "displayName": "Light · Pale Code Surface",
+        "canonical": "#e9ece4",
+        "tonalRamp": [
+          "oklch(15.00% 0.01110 123.46)",
+          "oklch(26.43% 0.01110 123.46)",
+          "oklch(37.86% 0.01110 123.46)",
+          "oklch(49.29% 0.01110 123.46)",
+          "oklch(60.71% 0.01110 123.46)",
+          "oklch(72.14% 0.01110 123.46)",
+          "oklch(83.57% 0.01110 123.46)",
+          "oklch(95.00% 0.01110 123.46)"
+        ]
+      },
+      "light-note": {
+        "role": "neutral",
+        "displayName": "Light · Pale Olive Note",
+        "canonical": "#edeedf",
+        "tonalRamp": [
+          "oklch(15.00% 0.01990 109.87)",
+          "oklch(26.43% 0.01990 109.87)",
+          "oklch(37.86% 0.01990 109.87)",
+          "oklch(49.29% 0.01990 109.87)",
+          "oklch(60.71% 0.01990 109.87)",
+          "oklch(72.14% 0.01990 109.87)",
+          "oklch(83.57% 0.01990 109.87)",
+          "oklch(95.00% 0.01990 109.87)"
+        ]
+      },
+      "light-error": {
+        "role": "secondary",
+        "displayName": "Light · Dark Red Error",
+        "canonical": "#8d352a",
+        "tonalRamp": [
+          "oklch(15.00% 0.12218 29.75)",
+          "oklch(26.43% 0.12218 29.75)",
+          "oklch(37.86% 0.12218 29.75)",
+          "oklch(49.29% 0.12218 29.75)",
+          "oklch(60.71% 0.12218 29.75)",
+          "oklch(72.14% 0.12218 29.75)",
+          "oklch(83.57% 0.12218 29.75)",
+          "oklch(95.00% 0.12218 29.75)"
+        ]
+      },
+      "light-selection": {
+        "role": "neutral",
+        "displayName": "Light · Selected Sage",
+        "canonical": "#c8ddc9",
+        "tonalRamp": [
+          "oklch(15.00% 0.03522 146.59)",
+          "oklch(26.43% 0.03522 146.59)",
+          "oklch(37.86% 0.03522 146.59)",
+          "oklch(49.29% 0.03522 146.59)",
+          "oklch(60.71% 0.03522 146.59)",
+          "oklch(72.14% 0.03522 146.59)",
+          "oklch(83.57% 0.03522 146.59)",
+          "oklch(95.00% 0.03522 146.59)"
         ]
       }
     },
@@ -174,7 +549,12 @@
       {
         "name": "search-modal",
         "value": "0 20px 70px #172c222b",
-        "purpose": "The sole elevated surface: modal search."
+        "purpose": "Elevates modal search above the page."
+      },
+      {
+        "name": "mobile-chapter-menu",
+        "value": "0 16px 25px #0005",
+        "purpose": "Separates the fixed chapter menu from the scrolled article below."
       }
     ],
     "motion": [
@@ -192,6 +572,11 @@
         "name": "reduced-motion",
         "value": "transition: none; animation: none; scroll-behavior: auto",
         "purpose": "Applied when prefers-reduced-motion is reduce."
+      },
+      {
+        "name": "setting-reveal",
+        "value": "instant",
+        "purpose": "Positions a linked setting after opening it, then focuses its summary without another scroll."
       }
     ],
     "breakpoints": [
@@ -220,7 +605,7 @@
       "refersTo": "button-primary",
       "description": "The direct next action in the guide.",
       "html": "<button class=\"ds-button-primary\">Start the guide <span aria-hidden=\"true\">→</span></button>",
-      "css": ".ds-button-primary{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid transparent;border-radius:7px;padding:11px 18px;font-size:14px;font-weight:550;line-height:1.5;text-decoration:none;cursor:pointer;background:var(--accent,#245c46);color:var(--surface,#ffffff)}.ds-button-primary:hover{background:#194b37}.ds-button-primary:disabled{cursor:default;opacity:.5}.ds-button-primary span{font-size:20px;font-weight:400}.ds-button-primary:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+      "css": ".ds-button-primary{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid transparent;border-radius:7px;padding:11px 18px;font-size:14px;font-weight:550;line-height:1.5;text-decoration:none;cursor:pointer;background:var(--accent,#9bceaa);color:var(--button-ink,#102219)}.ds-button-primary:hover{background:var(--button-hover,#b3dfbf)}.ds-button-primary:disabled{cursor:default;opacity:.5}.ds-button-primary span{font-size:20px;font-weight:400}.ds-button-primary:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:4px}"
     },
     {
       "name": "Secondary Button",
@@ -228,7 +613,7 @@
       "refersTo": "button-secondary",
       "description": "A supporting action alongside the primary reading route.",
       "html": "<button class=\"ds-button-secondary\">Compare the options</button>",
-      "css": ".ds-button-secondary{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid transparent;border-radius:7px;padding:11px 18px;font-size:14px;font-weight:550;line-height:1.5;text-decoration:none;cursor:pointer;background:transparent;border-color:#b9c6b9;color:var(--accent,#245c46)}.ds-button-secondary:hover{background:var(--soft,#e5ede5)}.ds-button-secondary:disabled{cursor:default;opacity:.5}.ds-button-secondary:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+      "css": ".ds-button-secondary{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid transparent;border-radius:7px;padding:11px 18px;font-size:14px;font-weight:550;line-height:1.5;text-decoration:none;cursor:pointer;background:transparent;border-color:var(--strong-line,#648271);color:var(--accent,#9bceaa)}.ds-button-secondary:hover{background:var(--soft,#263c2f)}.ds-button-secondary:disabled{cursor:default;opacity:.5}.ds-button-secondary:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:4px}"
     },
     {
       "name": "Number Field",
@@ -236,15 +621,15 @@
       "refersTo": "input-number",
       "description": "A labeled, tabular-number input for the connection budget.",
       "html": "<label class=\"ds-number-label\">Account connection limit<input class=\"ds-number-input\" type=\"number\" min=\"0\" value=\"30\"></label>",
-      "css": ".ds-number-label{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);font-size:12px;line-height:1.7;color:var(--muted,#5c6862);display:flex;flex-direction:column;gap:6px;max-width:240px}.ds-number-input{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);width:100%;min-width:0;border:1px solid #b7c1b3;border-radius:6px;padding:10px 12px;background:var(--surface,#ffffff);color:var(--ink,#202c29);font-size:19px;font-variant-numeric:tabular-nums;caret-color:var(--accent,#245c46)}.ds-number-input:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:2px}"
+      "css": ".ds-number-label{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);font-size:12px;line-height:1.7;color:var(--muted,#acb9b0);display:flex;flex-direction:column;gap:6px;max-width:240px}.ds-number-input{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);width:100%;min-width:0;border:1px solid var(--strong-line,#648271);border-radius:6px;padding:10px 12px;background:var(--paper,#141d19);color:var(--ink,#ebece3);font-size:19px;font-variant-numeric:tabular-nums;caret-color:var(--accent,#9bceaa)}.ds-number-input:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:2px}"
     },
     {
       "name": "Chapter Navigation",
       "kind": "nav",
       "refersTo": "chapter-navigation",
-      "description": "A numbered chapter rail with an explicit current page.",
-      "html": "<nav class=\"ds-chapter-nav\" aria-label=\"Example chapters\"><a href=\"#start\" aria-current=\"page\"><span class=\"ds-chapter-number\">01</span><span>Start here</span></a><a href=\"#settings\"><span class=\"ds-chapter-number\">02</span><span>Settings</span></a></nav>",
-      "css": ".ds-chapter-nav{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:flex;flex-direction:column;gap:5px;max-width:238px;font-size:13px}.ds-chapter-nav a{display:flex;align-items:center;gap:11px;padding:10px;color:var(--muted,#5c6862);text-decoration:none;border-radius:6px;line-height:1.5}.ds-chapter-nav a:hover{color:var(--ink,#202c29);background:#eeefe7}.ds-chapter-nav a[aria-current]{background:var(--soft,#e5ede5);color:var(--accent,#245c46);font-weight:650}.ds-chapter-number{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85;min-width:18px}.ds-chapter-nav a:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+      "description": "Three grouped chapter sections with numbered destinations and an explicit current page.",
+      "html": "<nav class=\"ds-chapter-nav\" aria-label=\"Example chapters\"><div class=\"ds-nav-group\"><p class=\"ds-nav-group-title\">Set up</p><a href=\"#start\" aria-current=\"page\"><span class=\"ds-chapter-number\">01</span><span>Start here</span></a><a href=\"#provider\"><span class=\"ds-chapter-number\">02</span><span>Connect your provider</span></a></div><div class=\"ds-nav-group\"><p class=\"ds-nav-group-title\">Playback &amp; tuning</p><a href=\"#settings\"><span class=\"ds-chapter-number\">06</span><span>Engine settings</span></a></div><div class=\"ds-nav-group\"><p class=\"ds-nav-group-title\">Help &amp; reference</p><a href=\"#resources\"><span class=\"ds-chapter-number\">08</span><span>Sources &amp; further reading</span></a></div></nav>",
+      "css": ".ds-chapter-nav{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:flex;flex-direction:column;gap:5px;max-width:238px;font-size:13px}.ds-chapter-nav a{display:flex;align-items:center;gap:11px;padding:10px;color:var(--muted,#acb9b0);text-decoration:none;border-radius:6px;line-height:1.5}.ds-chapter-nav a:hover{color:var(--ink,#ebece3);background:var(--soft,#263c2f)}.ds-chapter-nav a[aria-current]{background:var(--soft,#263c2f);color:var(--accent,#9bceaa);font-weight:650}.ds-chapter-number{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85;min-width:18px}.ds-chapter-nav a:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:4px}.ds-chapter-nav a{min-height:44px}.ds-nav-group{display:flex;flex-direction:column;gap:3px}.ds-nav-group-title{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#acb9b0);margin:16px 10px 6px}.ds-nav-group:first-child .ds-nav-group-title{margin-top:0}"
     },
     {
       "name": "Editorial Note",
@@ -252,30 +637,51 @@
       "refersTo": "note",
       "description": "A flat, softly filled explanation within the reading column.",
       "html": "<aside class=\"ds-note\"><strong>A good first setup</strong><p>One provider. One indexer. A known-good release.</p></aside>",
-      "css": ".ds-note{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);background:#edeedf;color:var(--ink,#202c29);padding:22px 25px;border-radius:9px;max-width:600px}.ds-note>strong{font-size:14px;font-weight:650}.ds-note p{font-size:14px;line-height:1.7;margin:7px 0 0;color:#3b4b3d}"
+      "css": ".ds-note{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);background:var(--note,#242f25);color:var(--ink,#ebece3);padding:22px 25px;border-radius:9px;max-width:600px}.ds-note>strong{font-size:14px;font-weight:650}.ds-note p{font-size:14px;line-height:1.7;margin:7px 0 0;color:var(--ink,#ebece3)}"
     },
     {
       "name": "Setting Disclosure",
       "kind": "custom",
-      "description": "A native disclosure showing a label and default before the explanation.",
-      "html": "<details class=\"ds-setting\"><summary><span class=\"ds-setting-label\"><small>Playback</small><strong>Example setting</strong></span><span class=\"ds-default\">Default</span></summary><div class=\"ds-setting-body\"><p>The explanation, starting point, and tradeoff appear here.</p></div></details>",
-      "css": ".ds-setting{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);border-bottom:1px solid var(--line,#dce1d9);color:var(--ink,#202c29);max-width:650px}.ds-setting summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:17px 3px}.ds-setting summary::-webkit-details-marker{display:none}.ds-setting summary:after{content:\"+\";font-size:21px;font-weight:300;line-height:1;width:14px;text-align:center}.ds-setting[open] summary:after{content:\"−\"}.ds-setting-label{flex:1}.ds-setting small{display:block;font-size:10px;color:var(--muted,#5c6862);margin-bottom:3px}.ds-setting strong{display:block;font-weight:550;font-size:15px;line-height:1.5}.ds-default{font-family:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);font-size:10px;color:var(--accent,#245c46);max-width:38%;overflow-wrap:anywhere;text-align:right}.ds-setting-body{padding:0 3px 23px;max-width:72ch}.ds-setting-body p{font-size:14px;margin:12px 0;line-height:1.75}.ds-setting[open]{background:#f0f2e9}.ds-setting[open] summary,.ds-setting[open] .ds-setting-body{padding-left:14px;padding-right:14px}.ds-setting summary:hover{color:var(--accent,#245c46)}.ds-setting summary:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+      "description": "A native setting disclosure with a shareable fragment, focused reveal, and a target accent rule.",
+      "html": "<details class=\"ds-setting\" id=\"ds-example-setting\"><summary><span class=\"ds-setting-label\"><small>Playback</small><strong>Example setting</strong></span><span class=\"ds-default\">Default</span></summary><div class=\"ds-setting-body\"><p>The explanation, starting point, and tradeoff appear here.</p><a class=\"ds-setting-link\" href=\"#ds-example-setting\" aria-label=\"Link to example setting\">Link to this setting</a></div></details>",
+      "css": ".ds-setting{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);border-bottom:1px solid var(--line,#36483e);color:var(--ink,#ebece3);max-width:650px}.ds-setting summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:17px 3px}.ds-setting summary::-webkit-details-marker{display:none}.ds-setting summary:after{content:\"+\";font-size:21px;font-weight:300;line-height:1;width:14px;text-align:center}.ds-setting[open] summary:after{content:\"−\"}.ds-setting-label{flex:1}.ds-setting small{display:block;font-size:10px;color:var(--muted,#acb9b0);margin-bottom:3px}.ds-setting strong{display:block;font-weight:550;font-size:15px;line-height:1.5}.ds-default{font-family:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);font-size:10px;color:var(--accent,#9bceaa);max-width:38%;overflow-wrap:anywhere;text-align:right}.ds-setting-body{padding:0 3px 23px;max-width:72ch}.ds-setting-body p{font-size:14px;margin:12px 0;line-height:1.75}.ds-setting[open]{background:var(--soft,#263c2f)}.ds-setting[open] summary,.ds-setting[open] .ds-setting-body{padding-left:14px;padding-right:14px}.ds-setting summary:hover{color:var(--accent,#9bceaa)}.ds-setting summary:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:4px}.ds-setting{scroll-margin-top:105px}.ds-setting:target{border-left:1px solid var(--accent,#9bceaa)}.ds-setting-link{display:block;width:fit-content;font-size:12px;margin-top:14px;min-height:24px;color:var(--accent,#9bceaa);text-underline-offset:4px}.ds-setting-link:hover{color:var(--hover,#bce4c5)}.ds-setting-link:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:4px}@media(max-width:900px){.ds-setting{scroll-margin-top:90px}}@media(max-width:540px){.ds-setting-link{min-height:44px;display:flex;align-items:center}}"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Header control showing the action available from the default dark theme; production toggles and saves the palette.",
+      "html": "<button class=\"ds-theme-toggle\" aria-label=\"Switch to light mode\" title=\"Switch to light mode\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5\"/></svg></button>",
+      "css": ".ds-theme-toggle{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:inline-flex;border:0;background:transparent;color:var(--ink,#ebece3);padding:12px;align-items:center;justify-content:center;border-radius:6px;cursor:pointer}.ds-theme-toggle:hover{background:var(--soft,#263c2f)}.ds-theme-toggle:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:4px}"
+    },
+    {
+      "name": "On This Page",
+      "kind": "nav",
+      "refersTo": "section-navigation",
+      "description": "A native section-navigation disclosure used when the right-hand table of contents is hidden.",
+      "html": "<details class=\"ds-mobile-toc\"><summary>On this page</summary><nav aria-label=\"Example chapter sections\"><a href=\"#setup\">Open your own instance</a><a href=\"#connection\">Fill in the provider fields</a></nav></details>",
+      "css": ".ds-mobile-toc{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);color:var(--ink,#ebece3);border-block:1px solid var(--line,#36483e);margin:0 0 30px;font-size:14px;max-width:650px}.ds-mobile-toc summary{cursor:pointer;padding:13px 0;font-weight:550}.ds-mobile-toc nav{display:flex;flex-direction:column;padding:0 0 10px}.ds-mobile-toc a{color:var(--accent,#9bceaa);padding:8px 0;min-height:44px;text-decoration:none}.ds-mobile-toc a:hover{color:var(--hover,#bce4c5)}.ds-mobile-toc summary:focus-visible,.ds-mobile-toc a:focus-visible{outline:3px solid var(--focus,#f0bd82);outline-offset:4px}@media(max-width:540px){.ds-mobile-toc{font-size:13px}}"
     }
   ],
   "narrative": {
     "northStar": "The Editorial Field Guide",
-    "overview": "The guide is a quiet reading environment built from warm paper, forest-green accents, and generous editorial spacing. Newsreader headings lend the pages a book-like character, while neutral system text keeps technical explanations and controls clear.\n\nRead mode governs the system. Chapter navigation and contextual links support a continuous reading column; the small tuning tools belong within that column. Flat, softly bounded surfaces distinguish explanations and controls without turning the guide into a dashboard.",
+    "overview": "The guide is a quiet reading environment built from dark forest surfaces, pale sage accents, and generous editorial spacing. Newsreader headings retain the book-like character, while neutral system text keeps technical explanations and controls clear. An optional light theme restores warm paper and dark forest-green accents without changing the composition.\n\nRead mode governs the system. Grouped chapter navigation and contextual section links support a continuous reading column; the small tuning tools belong within that column. Flat, softly bounded surfaces distinguish explanations and controls without turning the guide into a dashboard.",
     "keyCharacteristics": [
-      "Warm paper and forest-green navigation accents.",
+      "Dark forest by default, with an optional browser-saved warm-paper theme.",
       "Serif display typography with neutral sans-serif reading text.",
-      "A persistent chapter rail and contextual table of contents on wide screens.",
-      "Restrained, useful diagrams and small tools embedded in semantic static pages.",
-      "Visible keyboard focus, reduced-motion support, and a dedicated print layout."
+      "Grouped chapters, persistent mobile access, and section navigation at every layout width.",
+      "Searchable individual settings with visible, shareable deep links.",
+      "Restrained diagrams, visible keyboard focus, reduced-motion support, and a light print layout."
     ],
     "rules": [
       {
         "name": "The Meaningful Accent Rule",
         "body": "Use green to identify a link, selected destination, action, or explanatory emphasis. Preserve a visible outline for keyboard focus instead of relying on color alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Theme Rule",
+        "body": "Change semantic color roles together. Preserve the reading hierarchy, control boundaries, and focus visibility in both palettes.",
         "section": "colors"
       },
       {
@@ -285,15 +691,16 @@
       },
       {
         "name": "The Quiet Surface Rule",
-        "body": "Keep ordinary reading content and embedded tools flat. Reserve the existing shadow and backdrop treatment for modal search.",
+        "body": "Keep ordinary reading content and embedded tools flat. Reserve shadows for modal search and the fixed mobile chapter menu.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** preserve the warm paper, forest-green accents, and serif/sans-serif reading hierarchy.",
+      "**Do** preserve the dark default, optional saved light theme, and serif/sans-serif reading hierarchy.",
       "**Do** keep prose within the established reading measure and let long tables scroll within their containers.",
       "**Do** use semantic headings, labeled native controls, visible keyboard focus, and text alongside status colors.",
-      "**Do** retain the single-column mobile reading flow, reduced-motion behavior, and print treatment.",
+      "**Do** retain grouped chapters, persistent mobile menu access, section jumps, and setting deep links.",
+      "**Do** retain the single-column mobile reading flow, reduced-motion behavior, and light print treatment.",
       "**Do** keep explanatory diagrams and small tools connected to the surrounding guide text."
     ],
     "donts": [

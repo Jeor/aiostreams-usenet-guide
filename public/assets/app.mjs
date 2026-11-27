@@ -2,12 +2,42 @@ import { connectionBudget, pipelineSlots } from './math.mjs';
 document.documentElement.classList.add('js');
 
 const menu = document.querySelector('.menu-toggle');
-menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
+const sidebar = document.querySelector('.sidebar');
+function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close chapter menu' : 'Open chapter menu');
-  document.querySelector('.sidebar').classList.toggle('is-open', open);
+  sidebar.classList.toggle('is-open', open);
+}
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  setMenu(open);
+  if (open) sidebar.querySelector('[aria-current="page"]').focus();
 });
+document.addEventListener('click', event => {
+  if (!sidebar.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!sidebar.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
+sidebar.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+
+const themeToggle = document.querySelector('.theme-toggle');
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme !== 'light';
+  themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeToggle.title = themeToggle.getAttribute('aria-label');
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#141d19' : '#f7f6f0';
+}
+themeToggle.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('aiostreams-guide-theme', theme); } catch { /* Keep the in-page preference. */ }
+  syncTheme();
+});
+syncTheme();
 
 const dialog = document.querySelector('#search-dialog');
 const searchInput = document.querySelector('#guide-search');
@@ -43,17 +73,44 @@ async function searchGuide() {
     searchStatus.textContent = 'Search could not load. Try again or use the chapter menu.';
   }
 }
-function openSearch() { if (!dialog.open) dialog.showModal(); searchInput.focus(); }
+function openSearch() { setMenu(false); if (!dialog.open) dialog.showModal(); searchInput.focus(); }
 document.querySelector('.search-trigger').addEventListener('click', openSearch);
 document.querySelector('.close-search').addEventListener('click', () => dialog.close());
 searchInput.addEventListener('input', searchGuide);
-searchResults.addEventListener('click', event => { if (event.target.closest('a')) dialog.close(); });
+searchResults.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  dialog.close();
+  const target = new URL(link.href);
+  // Reopening the same search hit does not trigger a browser hashchange.
+  if (target.pathname === location.pathname && target.hash === location.hash) revealAnchor();
+});
 dialog.addEventListener('click', event => {
   if (event.target === dialog) { const box=dialog.getBoundingClientRect(); if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) dialog.close(); }
 });
 document.addEventListener('keydown', event => {
   if (event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable) { event.preventDefault(); openSearch(); }
-  if (event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true') { menu.click(); menu.focus(); }
+  if (event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true') { setMenu(false); menu.focus(); }
+});
+
+// A setting link should reveal its answer, including when following a same-page search hit.
+function revealAnchor() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target?.matches('[data-setting]')) return;
+  const query = document.querySelector('#settings-query');
+  if (query) { query.value = ''; query.dispatchEvent(new Event('input')); }
+  target.hidden = false;
+  target.open = true;
+  requestAnimationFrame(() => {
+    target.scrollIntoView({block:'start', behavior:'instant'});
+    target.querySelector('summary').focus({preventScroll:true});
+  });
+}
+addEventListener('hashchange', revealAnchor);
+document.querySelector('.mobile-toc nav')?.addEventListener('click', event => {
+  if (event.target.closest('a')) document.querySelector('.mobile-toc').open = false;
 });
 
 const checklist=document.querySelector('[data-checklist]');
@@ -111,6 +168,7 @@ if(filter){
   }
   filter.addEventListener('input',update);update();
 }
+revealAnchor();
 
 // Native closed details should be readable in a printout, then return to their prior state.
 let closedBeforePrint=[];

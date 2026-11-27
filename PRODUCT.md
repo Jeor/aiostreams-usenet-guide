@@ -8,6 +8,8 @@ Success means a reader can choose a playback path, configure the built-in engine
 
 The site is static and public. It takes no account credentials. All guide text is available without JavaScript; browser-local tools add search, a connection budget calculator, a pipeline explanation, and a checklist. No analytics or affiliate links.
 
+The follow-up request calls for an accuracy review, dark mode by default, and clearer navigation. Preserve the editorial typography while using a dark forest palette, an optional saved light theme, grouped chapters, visible mobile navigation at any scroll position, section jumps, and searchable links to individual settings.
+
 Research baseline: AIOStreams v2.38.1, checked November 27, 2026. Its Usenet schema matches upstream commit 89f03f6f1e6696dcee032e47c06ca5211249e776. Current official docs and original benchmark repositories supplement source verification.
 
 Use GitHub Pages rather than the Sites hosting service because the user explicitly selected GitHub Pages. Reuse the empty current Git checkout.

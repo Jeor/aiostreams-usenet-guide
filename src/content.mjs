@@ -3,10 +3,14 @@ export const source = {
   usenet: 'https://aiostreams.org/guides/usenet/',
   deploy: 'https://aiostreams.org/getting-started/deployment/',
   env: 'https://aiostreams.org/configuration/environment-variables/#usenet',
+  config: 'https://aiostreams.org/configuration/environment-variables/',
+  auth: 'https://aiostreams.org/configuration/environment-variables/#operator-authentication',
   schema: 'https://github.com/Viren070/AIOStreams/blob/v2.38.1/packages/core/src/config/schema/usenet.ts',
   provider: 'https://github.com/Viren070/AIOStreams/blob/v2.38.1/packages/frontend/src/app/dashboard/usenet/_components/provider-editor.tsx',
   engine: 'https://github.com/Viren070/AIOStreams/blob/v2.38.1/packages/core/src/usenet/integration/engine.ts',
   profiles: 'https://github.com/Viren070/AIOStreams/blob/v2.38.1/packages/frontend/src/app/dashboard/settings/_components/usenet-profile-linker.tsx',
+  newznab: 'https://github.com/Viren070/AIOStreams/blob/v2.38.1/packages/core/src/presets/newznab.ts',
+  fetcher: 'https://github.com/Viren070/AIOStreams/blob/v2.38.1/packages/core/src/usenet/nntp/segment-fetcher.ts',
   sabSpeed: 'https://sabnzbd.org/wiki/advanced/highspeed-downloading',
   sabPipeline: 'https://sabnzbd.org/wiki/advanced/nntp-pipelining',
   nzbget: 'https://nzbget.com/documentation/performance-tips/',
@@ -21,6 +25,7 @@ const cite = (...pairs) => `<p class="source-note">Read the source: ${pairs.map(
 const note = (title, body) => `<aside class="note"><strong>${title}</strong><p>${body}</p></aside>`;
 const tradeoff = (good, cost) => `<div class="tradeoff"><div><h4>What you gain</h4><p>${good}</p></div><div><h4>What it costs</h4><p>${cost}</p></div></div>`;
 const table = (head, rows) => `<div class="table-wrap" role="region" tabindex="0" aria-label="${head.join(', ')}"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => i === 0 ? `<th scope="row">${v}</th>` : `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const chapterOrder = ['index', 'provider', 'indexers', 'playback', 'tuning', 'engine', 'testing', 'resources'];
 
 export const chapters = [
   {
@@ -93,13 +98,16 @@ export const chapters = [
       <h2 id="service">Add the playback service</h2>
       <ol class="steps"><li>Open your AIOStreams configuration page, then <strong>Services</strong>.</li><li>Add <strong>AIOStreams</strong> and enter an AIOStreams auth token in <code>username:password</code> form. This comes from <code>AIOSTREAMS_AUTH</code>, not your provider account.</li><li>The account needs the <code>service</code> permission. Dashboard administration needs <code>admin</code>. Check the deployment documentation when separating those roles.</li><li>Save the configuration, then continue to <a href="indexers.html">indexers</a>.</li></ol>
       <p>The built-in engine serves playback through your instance's <code>BASE_URL</code>. That URL must be reachable from the player. A Docker service name that works between containers usually will not work on a television.</p>
+      <p>When assigning separate user roles, <code>createConfig</code> permits creating configurations, and <code>sabnzbd</code> permits the compatible API. <code>admin</code> includes every permission. Users omitted from <code>AIOSTREAMS_AUTH_PERMISSIONS</code> default to admin, so list restricted accounts explicitly.</p>
+      ${cite(['auth', 'Operator authentication and permissions'])}
       ${cite(['usenet', 'Built-in engine setup'], ['deploy', 'Instance configuration'])}
       <h2 id="backup-providers">Add another provider for a reason</h2>
       <p>A different backbone can supply articles missing on your primary. Two brands on the same backbone can overlap heavily. Confirm the current backbone and account terms with the providers before choosing a second subscription.</p>
-      ${tradeoff('A backup on a different backbone may rescue an incomplete release. A metered block account can be reserved for these missing pieces.', 'Every fallback can add work and waiting. Block accounts consume paid data when used. More providers do not guarantee a complete release.')}
+      ${tradeoff('A backup on a different backbone may rescue an incomplete release. Mark a metered block account as Backup so it is used after primary providers fail to deliver.', 'Every fallback can add work and waiting. Block accounts consume paid data when used. More providers do not guarantee a complete release.')}
       <p>Lower numeric priority is preferred. Equal priorities form a group that shares load; Backup applies to that group. Use separate priority groups when you want a predictable primary/fill arrangement.</p>
+      <p>Backups can also be used when primary providers fail with connection or transfer errors. A metered backup may therefore use data during an outage, even when the articles still exist on the primary.</p>
       ${note('Budget by account', 'US and EU server entries may share one subscription limit. Treat them as one budget unless your provider explicitly gives them separate allowances. AIOStreams cannot reserve capacity used by a different application.')}
-      ${cite(['schema', 'Provider priority and backup rules'], ['provider', 'Grouped providers'], ['eweka', 'A provider\'s connection and port advice'])}`
+      ${cite(['fetcher', 'Provider ordering and backup escalation'], ['provider', 'Grouped providers'], ['eweka', 'A provider\'s connection and port advice'])}`
   },
   {
     id: 'indexers', nav: 'Add your indexers', title: 'Find releases you can play.',
@@ -109,12 +117,14 @@ export const chapters = [
       <ol class="steps"><li>Find the indexer's <strong>API URL</strong> and API key in your account. Use its API instructions; do not assume the homepage is the API endpoint.</li><li>In AIOStreams, add the built-in <strong>Newznab</strong> addon and enter those values.</li><li>Set the addon's <strong>Services</strong> option explicitly to your intended playback service, such as AIOStreams.</li><li>Save and search for a title you know the indexer carries. Check that a result is tagged with the expected service.</li><li>Add another Newznab instance for each additional indexer.</li></ol>
       <p>Leaving Services empty allows all enabled, supported services. If you also use TorBox for other content, this can send Usenet results there unintentionally.</p>
       <h2 id="search-mode">Choose a search mode</h2>
+      <p>Enable Advanced mode if Search Mode is hidden. These are the labels used by the Newznab addon.</p>
       ${table(['Mode', 'Benefit', 'Cost / limitation'], [
-        ['ID search', 'Uses a title identifier when the indexer supports it.', 'Coverage depends on how well releases are matched to IDs.'],
-        ['Query search', 'Searches title text; useful when ID searches miss a release.', 'Names can be ambiguous, so inspect results and matching.'],
-        ['Both', 'Tries both approaches for broader coverage.', 'Uses more API requests. Watch your indexer\'s quota.'],
+        ['Auto (default)', 'Uses title IDs when the indexer supports them.', 'ID matching depends on the indexer\'s capabilities and release metadata.'],
+        ['Forced Query', 'Always searches title text; useful when ID searches miss a release.', 'Names can be ambiguous, so inspect results and matching.'],
+        ['Both', 'Creates two addon searches, one Auto and one Forced Query.', 'Uses more API requests and can return overlapping results. Watch your quota.'],
       ])}
-      <p>Try <strong>both</strong> if your plan has room for the extra API calls. If you hit limits, reduce the search work before adding more indexers. Search calls and NZB grabs may have separate quotas.</p>
+      <p>Start with <strong>Auto</strong>. Try Both if results are missing and your plan has room for extra API calls. Search calls and NZB grabs may have separate quotas.</p>
+      ${cite(['newznab', 'Search modes, defaults, and generated addons'])}
       <h2 id="managers">Already using Prowlarr or NZBHydra2?</h2>
       <p>Use the matching built-in addon to connect your existing manager. You maintain the indexer list there instead of entering every indexer twice.</p>
       <p>The manager's API address must be reachable from AIOStreams. In containers, <code>localhost</code> means the current container. Use the actual service or host address for the other application.</p>
@@ -123,6 +133,7 @@ export const chapters = [
       <p>Read your indexer's rules on streaming, datacenter access, and search/grab IPs. Use the ${link(source.usenet + '#search-ip-vs-grab-ip', 'official request-flow explanation')} when diagnosing that route. A proxy does not grant permission to use an indexer in a way its terms prohibit.</p>
       ${note('Keep account details private', 'An API key or a full NZB grab URL may grant access to your indexer. Remove them from screenshots and logs before sharing. This guide and its calculators do not need them.')}
       <h2 id="first-playback">Make the first playback test small</h2>
+      <p>Save your configuration and install it in your player using AIOStreams' install controls. If you already installed a different configuration, check that the player is using the one you just edited.</p>
       <p>Choose a known-good release you are authorized to access. Confirm that it starts, then seek forward and back. Use a second release if the first reports missing articles. Avoid testing your entire setup against one damaged upload.</p>
       <p>Once this works, keep that release as a comparison point for <a href="tuning.html">connection and pipeline tests</a>.</p>
       ${cite(['usenet', 'Indexers, service selection, and NZB request routing'])}`
@@ -190,13 +201,16 @@ export const chapters = [
       ${cite(['schema', 'Profile definitions and defaults'], ['profiles', 'Dashboard profile behavior'], ['engine', 'Effective engine configuration'])}
       <h2 id="reference">Settings reference</h2>
       <p>Defaults below are from the v2.38.1 schema. Recommendations are editorial starting points; a saved setting or environment override can differ from the default. Provider fields live in <strong>Usenet → Providers</strong>.</p>
+      ${note('A field is read-only?', 'A runtime setting supplied through an environment variable is a locked override. Remove that variable from your deployment and restart the instance to manage the value from the dashboard. Use environment overrides when you deliberately want to lock a value.')}
+      ${cite(['config', 'Runtime settings and locked overrides'])}
       <div class="settings-filter js-only"><label for="settings-query">Find a setting</label><input type="search" id="settings-query" placeholder="Try cache, timeout, verify, or recheck" autocomplete="off"><p id="settings-count" class="small" aria-live="polite"></p></div>
       <div id="settings-list">{{SETTINGS}}</div>
       <p id="settings-empty" hidden>No matching setting. Try a shorter term, or <a href="${source.env}">open the full official reference</a>.</p>
       <h2 id="cache-storage">Put cache on suitable storage</h2>
-      <p>The segment disk cache stores downloaded article data and survives restarts when the underlying data volume persists. A larger cache helps repeat reads and seeks only when the needed data is already there. It will not make a brand-new release cached.</p>
+      <p>The segment disk cache stores downloaded article data and survives restarts when its storage persists. Its root defaults to <code>&lt;data folder&gt;/cache</code>; <code>DISK_CACHE_DIR</code> moves the disk caches to another location. If that location is temporary, cached data can disappear on restart. A larger cache helps repeat reads and seeks when the needed data is already there.</p>
       <p>On Unraid, check where the container's persistent data path physically lives. If testing shows storage waits, compare an SSD pool with the current location. Monitor free space and leave room for other containers. Follow Unraid's documentation before changing share placement or mover behavior.</p>
       <p>The NZB grab cache stores the small NZB maps, not the video segments. AIOStreams documents that separately under <strong>Settings → Built-in → Grab</strong>. Increasing it is not a substitute for tuning the segment cache.</p>
+      ${cite(['config', 'Disk cache directory and separate cache settings'])}
       ${tradeoff('More segment cache can avoid repeated provider downloads. More read-ahead can absorb brief provider stalls.', 'Disk cache consumes storage and I/O; read-ahead consumes memory per stream and can fetch data you never watch. Count all simultaneous streams.')}
       <h2 id="settings-in-other-apps">Keep other applications' advice in context</h2>
       <p>SABnzbd's Direct Write, Direct Unpack, and cipher controls belong to SABnzbd. NZBGet's article-cache values belong to NZBGet. They explain useful bottlenecks, but those settings do not map one-to-one to the built-in AIOStreams engine.</p>
@@ -313,4 +327,4 @@ export const chapters = [
       <p>This guide's test sequences are suggestions, not measured results or upstream defaults. It contains no affiliate links. Use the ${link('https://github.com/Jeor/aiostreams-usenet-guide/issues', 'GitHub issue tracker')} to report a changed setting or a broken link. Include the version and a supporting source.</p>
       <p>Written with the editorial guidance in ${link('https://github.com/blader/humanizer', 'blader/humanizer')}. AIOStreams and the linked projects belong to their respective maintainers.</p>`
   },
-];
+].sort((a, b) => chapterOrder.indexOf(a.id) - chapterOrder.indexOf(b.id));
