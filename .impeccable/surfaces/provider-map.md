@@ -1,73 +1,60 @@
 # Provider & backbone map
 
-This is a surface brief for `provider-map.html`, an ordinary extension of the established design system. `DESIGN.md` and `.impeccable/design.json` remain authoritative and unchanged. The details below apply to this reference page; they do not add global tokens or change the guide's visual identity.
+This brief describes the finished provider-map route as an ordinary extension of the guide. It replaces the earlier full-map-first composition. DESIGN.md and .impeccable/design.json remain authoritative and unchanged; no new global palette, typography, or component system is established here.
 
-## Purpose and mode
+## Direction contract
 
-Read is the primary mode: find a provider, follow its reported network relationships, and inspect the source and reviewed date. Small Operate controls support searching, filtering, and comparing two providers within the reading flow.
+- **THESIS:** Start with the reader's provider, expose its connections, then help them inspect a possible backup.
+- **OWN-WORLD:** Inherit the dark forest editorial guide, saved light theme, Newsreader headings, system sans-serif text, restrained borders, and visible keyboard focus.
+- **STORY:** Lookup and optional comparison lead to backup candidates; the complete index and evidence remain available below.
+- **FIRST VIEWPORT:** A short title and lead introduce two labeled selects, with comparison explicitly optional and a Frugal + Blocknews example available before selection.
+- **FORM:** A code-led simplification within the existing visual world: one connection panel, concise backup rows, and native disclosures. No random seed or new identity selection is claimed.
+- **FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance. This extension has completed its review and documentation, preserves the incumbent DESIGN.md, and ships no new raster assets.
 
-The reviewed snapshot contains 65 providers and 12 network labels. A network label is not a verified count of independent archives. Ownership, main access, plan-dependent extras, and alternative classifications remain distinct. Disagreements stay visible instead of being resolved through presentation alone.
+Read remains the primary mode; focused Operate controls support lookup, comparison, and index search. The reference stays under Help & reference without changing the eight chapter numbers. The route hides chapter-reading metadata and uses three section links: Find your provider, Browse by backbone, and Evidence, when you need it.
 
-The page is the ninth site page, reached under “Help & reference” with a reference arrow. It does not become chapter 9 or change the existing eight chapter numbers. Its header metadata says “Provider reference,” and its lower navigation returns to provider setup and connection tuning.
+## Lookup and connection view
 
-## Structure and visual inheritance
+The first select establishes the provider; the second is optional. Selecting the second field first promotes it to the initial lookup. Start over restores the empty state and focuses the first field. The full data still covers 65 providers and 12 network labels.
 
-The page retains the dark forest default, optional saved light theme, Newsreader display headings, system sans-serif reading text, chapter rail, header controls, responsive section navigation, and flat bordered containers. It uses the existing semantic color variables throughout its added styles.
+The diagram combines identical network IDs into one row while preserving the role and evidence of each provider's connection. Non-disputed main links use solid lines; plan extras and disputed classifications use dashed lines and explicit labels. Only non-disputed main links on both sides receive the shared-main-network treatment. A network's broader family remains a separate annotation. No listed link is shown explicitly where a provider lacks a relationship on that row.
 
-The reading sequence is:
+The result explains single-provider, same-provider, shared-network, same-family, different-label, conditional-plan, and disputed states. It links to the selected providers' evidence. When only one provider is selected, a disclosure can show up to four other brands on its listed main network. Comparison and neighbor actions update the panel, return to the lookup heading, and focus the first select.
 
-1. Scope, reviewed date, and a direct comparison link.
-2. Filter controls, relationship legend, and network-to-provider branches.
-3. Provider notes and source evidence.
-4. A two-provider comparison.
-5. Definitions, limits of the review, sources, and corrections.
+## Backup block suggestions
 
-Each network row pairs a label and an “About this label” disclosure with wrapping provider links. A thin connector and vertical rule express the branch. Provider links are ordinary anchors with a minimum height of 44px. A provider can appear on several branches; the legend distinguishes a plan extra from a disputed classification.
+Choosing a primary provider reveals a shortlist derived from four reviewed block-plan records: Blocknews, Usenet.Farm, UsenetExpress, and ViperNews. Candidates exclude the primary itself and any mapped network or broader-family overlap, including bundled access and disputed alternatives. Candidates also require provider-stated main access and no disputed links. A disputed primary retains an explicit warning.
 
-The map's network labels and comparison result use local serif variants (24px and 27px respectively). The filter panel uses a local 10px radius. These are page-specific treatments rather than new shared type or radius roles. The comparison container reuses the existing interactive-tool style.
+Results preserve alphabetical order. Two candidates appear first; additional candidates sit in a native disclosure. Each row offers Compare and Block plans. The methodology disclosure supplies operator sources, the review date, and the limits of this network-based selection. These are neither price/performance rankings nor proof of independent archives. Non-expiry language is limited to the two records whose published terms support it.
 
-## Filters and navigation
+A nearby AIOStreams setup link explains the next action: put a metered block in a separate, less-preferred priority group and enable Backup. The suggestions depend on the first provider, not on which optional comparison is currently displayed.
 
-The controls combine a text query, network selection, and relationship selection. The relationship options are all relationships, provider-stated links, plan-dependent extras, and sources that differ. Filtering updates both the branch diagram and provider directory, hides empty network rows, and announces the number of matching providers in a status element.
+## Compact index and evidence
 
-“Clear filters” resets all three fields and focuses the query. An empty result shows an explanation and another reset control. No filtered subset is presented as a separate dataset.
+The backbone index uses native accordions with provider counts, network notes, source links, and compact provider lists. Search opens matching groups and hides nonmatching nodes. During a search, each group reports the visible subset against its full count, such as “1 of 3 providers.” The status reports matching providers across labels. Clearing search restores full counts and the groups' previous open states. An empty result offers a clear-search action.
 
-Selecting a provider opens its evidence disclosure, scrolls it below the sticky header, and focuses its summary. A one-pixel accent rule marks the target. Filters remain in place when the target is already visible. A link to a hidden provider clears the conflicting filters before revealing it. Selecting the same provider fragment again also reveals it. Global guide search includes individual providers, and each entry has a shareable provider link.
+Selecting a provider in this index loads the connection view when JavaScript is available. Its underlying anchor still points to that provider's evidence for the static fallback. Index search does not filter the evidence directory.
 
-## Evidence and comparison
+All 65 provider entries remain inside Provider notes & sources. Separate folds hold the connection definitions and research/source notes. Individual relationships retain their role, evidence label, explanation, source, and reviewed date. Provider summaries use the more cautious label for mixed evidence.
 
-Provider summaries show a name, network labels, and a text evidence status. Entries with mixed evidence use the more cautious summary status, while every relationship retains its own role, evidence, explanation, and source links. Status color supplements the label; it does not carry the distinction alone.
+Deep links open enclosing disclosures, including nested provider entries and headings inside research folds. Repeating the current fragment reopens the relevant folds. Provider and setting entries receive summary focus after reveal. Anchored selectors, backup suggestions, network groups, and reference folds use offsets below the sticky header: 105px normally and 90px at 900px and below.
 
-An open entry contains provider notes, separate relationship blocks, source links, the provider website, a permalink, and the reviewed date. This follows the guide's native disclosure pattern and keeps provenance beside the claim it supports.
+## Responsive presentation and implementation boundary
 
-The comparison uses two labeled native selects and a polite live result. It distinguishes an incomplete selection, the same provider selected twice, shared main access, a shared corporate family, different main labels, plan-dependent overlap, and conflicting classifications. Results link back to both evidence entries. They describe the reviewed relationships rather than promising archive independence, speed, completion, or a recommended plan.
+Route-specific styling lives in public/assets/provider-map.css. The global palette, reading shell, theme persistence, and focus treatment are inherited. Light-theme selects and index search use the existing muted token for their outlines.
 
-## Responsive and accessible behavior
+At the local 650px breakpoint, the two selectors stack and each network appears above its provider connections. Provider names become visible beside their relationship labels, so the diagram can be read without desktop column headings. Backup actions stack beneath each candidate; the backbone provider list becomes two columns. The supplied 320px light capture shows the title, section control, and selectors within the reading column.
 
-The existing global shell breakpoints remain intact. This page adds a local 600px breakpoint: network rows become one column, the horizontal connector disappears, filter and comparison fields stack, and evidence labels move below provider names. Network note controls and provider footer links receive 44px minimum heights at that width. The captured 320px layout keeps the controls and explanatory text within the reading column.
+Native controls and disclosures retain text labels and status announcements. The connection view and suggestions require JavaScript; the complete index, provider notes, definitions, and sources remain static. Printing hides the interactive panel, suggestions, search, and setup strip, restores filtered index entries, and uses the shared disclosure-opening and light-print behavior.
 
-Map fields use the established control border in dark mode. In the light theme, their borders use the existing `--muted` token. This is a local field treatment; it does not redefine the shared palette or the borders of other tools.
+The separate CPU/cooling addition in the tuning chapter stays outside this route strategy. Its shared stylesheet additions are limited to scrollable hardware command blocks and disclosure scroll offsets using existing colors and radii. No system-token revision is needed for those rules.
 
-The map inherits the existing keyboard-focus outline and reduced-motion behavior. Linked-provider reveal uses an immediate scroll followed by summary focus. Filtering and comparison are JavaScript enhancements: the static page includes all network branches, native network/provider disclosures, source links, and definitions. Comparison selects remain disabled without JavaScript, with a note directing readers to the source entries.
+## Evidence and bounded outcome
 
-The print rules hide filtering and comparison controls, restore filtered-out branches and entries, and use the guide's light print palette. The shared before-print handler opens disclosures and restores their previous states afterward.
+Read PRODUCT.md, README.md, PROVIDER-DATA.md, DESIGN.md, the shared sidecar, src/provider-page.mjs, src/provider-logic.mjs, src/backup-plans.mjs, public/assets/provider-map.mjs, public/assets/provider-map.css, public/assets/app.mjs, and the relevant shared stylesheet rules. Also read Impeccable's document reference and installed documenter instructions.
 
-## Documentation check
+Inspected the six supplied captures in .impeccable/review/: lens-pair.jpg, lens-mobile.jpg, lens-320-light.jpg, lens-index-fixed.jpg, lens-backups-fixed.jpg, and lens-backups-mobile-fixed.jpg. They show the desktop pair, mobile disputed relationships, narrow light layout, corrected subset counts, and desktop/mobile backup rows.
 
-Checked the finished surface against `PRODUCT.md`, `DESIGN.md`, `.impeccable/design.json`, the page template, map behavior, shared application behavior, stylesheet, and navigation builder. Both shared design files were preserved. The default and light palettes retain all 34 documented color values. No pre-existing palette-token drift was found in this comparison; this is a bounded extension check, not a new audit of unrelated surfaces.
+The latest reviewer verdict scores both reported fixes resolved: anchor targets clear the header and filtered counts describe the visible subset. Its ship disposition applies to those two fixes only. Source inspection agrees with the corrections; this documentation pass did not rerun the browser or claim a broader review verdict.
 
-The map-specific 600px breakpoint, local type sizes, local panel radius, provider links, and evidence/comparison states belong in this brief. Their absence from the shared sidecar is intentional for this extension and is not a reason to promote them into the global system.
-
-Inspected the supplied captures in `.impeccable/review/`:
-
-- `map-desktop.jpg`: inherited shell, reference navigation, title, and filters.
-- `map-mobile.jpg`: single-column reading flow and section navigation.
-- `map-320.jpg`: stacked controls and wrapped explanatory text.
-- `map-filter.jpg`: narrowed branch list and provider count.
-- `map-evidence.jpg`: source evidence in an open provider entry.
-- `map-comparison.jpg`: comparison result and evidence links.
-- `map-light.jpg`: light palette, branch rows, and visible field boundaries.
-- `map-tablet.jpg`: retained chapter rail, wrapped nodes, and visible keyboard focus.
-- `map-mobile-evidence.jpg`: stacked evidence blocks and explicit disputed classifications.
-
-The final source also confirms the reported fixes: provider-anchor reveal preserves filters unless the target is hidden, and light-theme map fields use `--muted` borders. Screenshots substantiate the captured visual states; the source establishes these interaction details. No new browser run was performed for this documentation check.
+The supplied lens-detect.json contains 71 advisories and zero primary findings: 66 size, three color, and two radius advisories. Existing flow-diagram colors and 3px keyboard/pipeline radii are not fully enumerated in the shared token catalog; local text-size variations also remain advisory. These were neither repaired nor promoted into global rules. All 34 documented palette values still match the stylesheet. Shared design files were preserved byte-for-byte; only this surface brief changed.

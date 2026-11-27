@@ -17,6 +17,9 @@ export const source = {
   sabPipeline: 'https://sabnzbd.org/wiki/advanced/nntp-pipelining',
   nzbget: 'https://nzbget.com/documentation/performance-tips/',
   nzbgetDiagnosis: 'https://nzbget.com/documentation/diagnosing-slow-usenet-speeds-in-nzbget/',
+  piThermal: 'https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#frequency-management-and-thermal-control',
+  piMonitor: 'https://www.raspberrypi.com/documentation/computers/os.html#vcgencmd',
+  dockerStats: 'https://docs.docker.com/reference/cli/docker/container/stats/',
   eweka: 'https://help.eweka.nl/kb/article/1998-improving-performance-in-usenet-wire-on-eweka/',
   benchmark: 'https://github.com/Viren070/nzb-streaming-benchmarks',
   dmmBenchmark: 'https://github.com/debridmediamanager/usenet-streaming-benchmark',
@@ -95,6 +98,7 @@ export const chapters = [
       ])}
       ${cite(['provider', 'Provider editor, defaults, and field behavior'])}
       <h2 id="first-connection">Save and test the connection</h2>
+      <p>Running the engine on a Raspberry Pi or a small server? Use the <a href="tuning.html#cpu-and-cooling">low-power connection starting points</a> and watch CPU load during your first test.</p>
       <p>Save the provider, then use its connection test. A successful login confirms reachability and credentials; it does not prove that every article in a release exists. The separate speed test needs suitable content in your library.</p>
       <p>Begin with one primary provider. If your budget allows it, <strong>8 connections is a useful first experiment</strong>. It is a guide suggestion, not an AIOStreams default. If your available allowance is smaller, stay within it.</p>
       <h2 id="service">Add the playback service</h2>
@@ -143,7 +147,7 @@ export const chapters = [
   },
   {
     id: 'tuning', nav: 'Connections & pipelining', title: 'Find the smallest setup that keeps up.',
-    description: 'More connections can help until another bottleneck takes over. Change one setting, measure it, and keep the improvement you can repeat.', time: '9 min',
+    description: 'More connections can help until another bottleneck takes over. Change one setting, measure it, and keep the improvement you can repeat.', time: '12 min',
     body: `
       <h2 id="three-controls">Connections, pipeline depth, and read-ahead</h2>
       <p><strong>Connections</strong> are open NNTP sessions with your provider. <strong>Pipeline depth</strong> is how many article requests can be outstanding on each session. <strong>Read-ahead</strong> is how many segments the engine schedules ahead of a stream's playback position.</p>
@@ -166,13 +170,47 @@ export const chapters = [
         <div class="input-grid"><label for="account-limit">Account limit<input id="account-limit" type="number" min="1" max="10000" step="1" value="50" required disabled></label><label for="other-connections">Used by other apps<input id="other-connections" type="number" min="0" max="10000" step="1" value="20" required disabled></label><label for="spare-connections">Keep spare<input id="spare-connections" type="number" min="0" max="10000" step="1" value="5" required disabled></label></div>
         <noscript><p class="small">This is a fixed example. Enable JavaScript to calculate your own budget, or subtract other apps and spare capacity from your account limit yourself.</p></noscript>
         <div id="budget-result" class="calculator-result" aria-live="polite"><strong>25 connections available</strong><p>50 account limit − 20 elsewhere − 5 spare.</p><p>Try 8, 12, 16, then 24. Stop when extra connections stop helping.</p></div>
-        <p class="small">This is an allocation ceiling for this account, not a recommended connection count. The calculator does not contact your provider or measure speed.</p>
+        <p class="small">This is an allocation ceiling for this account, not a recommended connection count. It does not measure speed or CPU capacity. On a small server, use the <a href="#cpu-and-cooling">lower starting points below</a>.</p>
       </div>
       <h2 id="connection-test">Tune connections first</h2>
-      <ol class="steps"><li>Keep the performance profile on <strong>balanced</strong> and pipeline depth on <strong>1</strong>. Pause other downloads for the first comparison.</li><li>Try 8 connections, then 12, 16, and 24, stopping at your budget. These are test points. Use smaller values when your allowance requires them.</li><li>For each setting, record startup time, a forward seek, and sustained transfer speed. Repeat at least three times and compare the middle result.</li><li>Keep the lowest count that gives stable playback and enough throughput for your usual streams. If raising it no longer helps, inspect CPU, storage, and the network path.</li><li>Repeat with your normal concurrent streams and other applications running.</li></ol>
+      <ol class="steps"><li>Keep the performance profile on <strong>balanced</strong> and pipeline depth on <strong>1</strong>. Pause other downloads for the first comparison.</li><li>Try 8 connections, then 12, 16, and 24, stopping at your budget. These are test points. For limited hardware, follow the <a href="#cpu-and-cooling">smaller test ladder below</a>. Use smaller values whenever your allowance requires them.</li><li>For each setting, record startup time, a forward seek, and sustained transfer speed. Repeat at least three times and compare the middle result.</li><li>Keep the lowest count that gives stable playback and enough throughput for your usual streams. If raising it no longer helps, inspect CPU, storage, and the network path.</li><li>Repeat with your normal concurrent streams and other applications running.</li></ol>
       <p>SABnzbd's own high-speed guide starts at 8 and warns that additional connections can add overhead. NZBGet also recommends the fewest connections needed to saturate the link. These support the test method; they do not establish an optimum for AIOStreams.</p>
       ${tradeoff('More connections can increase useful parallel work when one session cannot keep the link busy.', 'They consume a shared account allowance and add processing overhead. Once the bottleneck is elsewhere, the extra sessions may do little.')}
       ${cite(['sabSpeed', 'Connection-count experiments'], ['nzbget', 'CPU and connection tradeoffs'])}
+      <h2 id="cpu-and-cooling">Connections on a small server</h2>
+      <p><strong>Start low, then measure the machine doing the fetching.</strong> For the built-in engine, that is your AIOStreams host. With an external playback service, monitor that service's host instead.</p>
+      <p>More busy connections can mean more data to decrypt, decode, and check, plus connection overhead. But CPU use does not rise by a fixed percentage per connection: throughput, processor, pipeline depth, and other work all matter. Eight busy connections can cost more CPU than twenty mostly idle ones.</p>
+      ${cite(['fetcher', 'AIOStreams article retrieval and decoding'], ['nzbget', 'Processing and connection overhead'])}
+      <h3>Choose a starting point</h3>
+      <p>These are <strong>conservative experiment points, not hardware benchmarks or safe maximums</strong>. They assume AIOStreams already runs on your machine. Keep pipeline depth at <strong>1</strong> and the same profile throughout each comparison.</p>
+      ${table(['Engine host', 'Start with', 'Try next, only if needed'], [
+        ['Raspberry Pi / small ARM server', '4 connections', '6 → 8 → 12, while watching CPU and temperature.'],
+        ['Small x86 server with spare CPU', '8 connections', '12 → 16, while watching CPU and temperature.'],
+        ['A host already busy with other work', '2–4 connections', 'Free up resources first if playback still struggles.'],
+      ])}
+      <p>Start with one active primary provider. These counts are <strong>not an allowance to multiply across providers</strong>; their combined activity shares the same CPU. Each account's connection budget still applies.</p>
+      <h3>Find where extra connections stop helping</h3>
+      <p>Use the same healthy release and an uncached part of it. Let each setting run for <strong>5–10 minutes</strong> as an initial heat check; continue if temperature is still rising. Record throughput, startup/seek times, host CPU, the busiest core, and temperature in the <a href="assets/benchmark-template.csv" download>test worksheet</a>. Retest the winner with your normal concurrent streams and other services.</p>
+      <p>As a practical starting target, leave roughly <strong>20–30% of whole-host CPU capacity unused</strong> during sustained playback. This is editorial headroom, not a thermal limit. A single core staying near 100% can still be a bottleneck even when the host average looks low.</p>
+      ${table(['What happens as you add connections', 'What to do'], [
+        ['Speed improves; CPU and temperature settle with room to spare', 'Keep testing only if playback needs the extra throughput.'],
+        ['CPU rises but speed barely changes, or a core stays saturated', 'Return to the previous count. Extra connections are not earning their cost.'],
+        ['Speed falls as the machine warms, or throttling appears', 'Reduce the load and check cooling and power. Adding connections will not fix throttling.'],
+        ['CPU stays low but speed is flat', 'Check network, provider limits, storage, and engine scheduling before adding more.'],
+      ])}
+      <div class="faq hardware-notes">
+        <details id="cpu-monitoring"><summary>How to check CPU and Raspberry Pi throttling</summary>
+          <p>Watch total and per-core CPU in your host's monitor. For Docker, <code>docker stats</code> also shows container CPU, memory, and I/O. Check the monitor's scale: <a href="https://github.com/docker/cli/blob/master/cli/command/container/stats_helpers.go">Docker on Linux counts 100% per logical CPU</a>, unlike a whole-host graph.</p>
+          <p>On Raspberry Pi OS, run these on the Pi host before and during the test:</p>
+          <pre><code>vcgencmd measure_temp
+vcgencmd get_throttled
+vcgencmd measure_clock arm</code></pre>
+          <p>The throttling result is a bitmask: <code>0x4</code> marks current throttling, while <code>0x40000</code> records that throttling happened earlier. Flags can combine. Compare before/during/after readings; an old flag alone does not prove your current test caused it. The documentation also lists undervoltage and frequency-cap flags.</p>
+          <p>Raspberry Pi documents thermal clock reductions around <strong>80–85°C</strong>, with lower soft limits on some models. Stay below your model's throttling threshold. A lower clock at idle is normal; a drop under sustained load needs temperature and throttle flags for context.</p>
+          ${cite(['piMonitor', 'Raspberry Pi monitoring commands and flags'], ['piThermal', 'Thermal management by model'], ['dockerStats', 'Docker container statistics'])}
+        </details>
+      </div>
+      <p>Keep TLS and checksum verification enabled. If you change the <a href="engine.html#profiles">performance profile</a> to reduce resource use, start a new comparison. Test pipeline depth separately: fewer connections with a deeper pipeline can still keep the CPU just as busy.</p>
       <h2 id="pipeline-test">Then test pipeline depth</h2>
       <p>Hold the connection count steady. Compare depths <strong>1, 2, 4, and 8</strong>, in that order. These are experiment points, not presets. Stop when startup, seeking, or reliability gets worse.</p>
       <p>AIOStreams' provider editor describes an automatic fallback to depth 1 when a provider does not support pipelining. If you see errors or unstable behavior, set 1 yourself while diagnosing the connection.</p>

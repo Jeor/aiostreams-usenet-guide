@@ -19,4 +19,8 @@ Connection-count experiments and pipeline advice were rechecked against the offi
 
 ## Scope
 
+The small-server section was checked against the official [Raspberry Pi thermal documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#frequency-management-and-thermal-control), [monitoring command reference](https://www.raspberrypi.com/documentation/computers/os.html#vcgencmd), and [Docker statistics documentation](https://docs.docker.com/reference/cli/docker/container/stats/). Docker's Linux CPU scale was confirmed in [its calculation](https://github.com/docker/cli/blob/master/cli/command/container/stats_helpers.go). Current and historical throttle bits remain distinct. Clock reductions alone are not described as proof of thermal throttling.
+
+Starting at 4 connections on a Pi-class host, 8 on a small x86 host, or 2–4 on an already busy host is an editorial experiment, not a measured capacity claim. The 20–30% unused whole-host CPU target and 5–10 minute initial heat check are practical test suggestions, not manufacturer limits. No linear connections-to-CPU conversion, device compatibility guarantee, or per-model safe maximum is asserted.
+
 This was a documentation and source review, not an NNTP performance test. Suggested connection/depth test points are experiments, not measured recommendations for a particular provider or device. No rankings, provider coverage guarantees, or seamless mid-playback failover guarantees are asserted. Linked documentation may change after this review.

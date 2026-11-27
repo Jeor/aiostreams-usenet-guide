@@ -38,6 +38,14 @@ Other inventory entries retain their explicitly community-mapped status. No prov
 
 ## Scope and maintenance
 
-No account was purchased, provider contacted, NNTP inventory tested, or private infrastructure inspected. No upstream is inferred solely from IP registration. Prices, retention counts, connection allowances, active-sales status, and legal-policy rankings are not maintained here.
+The connection view highlights one provider or pair. The full inventory remains in a searchable backbone index and expandable evidence section. Provider deep links open their containing disclosures, including links from site search.
 
-When updating: record the exact source and review date, distinguish base access from the selected plan's extras, preserve unresolved conflicts, and check aliases. Keep historical announcements dated. Run `npm test`, `npm run build`, and `npm run check`; then verify map filters, provider deep links, and comparison on desktop and mobile.
+### Backup block shortlist
+
+Four operator pages confirmed block plans on November 27, 2026: [Blocknews FAQ](https://blocknews.net/faqs/), [Usenet.Farm](https://usenet.farm/), [UsenetExpress](https://www.usenetexpress.com/), and [ViperNews](https://www.vipernews.com/). Only Blocknews and ViperNews are described as non-expiring, matching their published terms. No price, retention, or measured completion ranking is maintained. Records live in `src/backup-plans.mjs`, published as `assets/backup-plans.json`.
+
+Suggestions exclude the selected provider itself and candidates sharing any mapped network or broader family, including bundled access and disputed alternatives. Candidates must have provider-stated main access without disputed links. Results are alphabetical; two appear initially and additional options expand. Disputed primary mappings retain a warning. This intentionally cautious shortlist can omit useful providers and does not prove independent storage or better completion. Readers should confirm their included accounts and current terms, then test with a trial or small block.
+
+No account was purchased, provider contacted, NNTP inventory tested, or private infrastructure inspected. No upstream is inferred solely from IP registration. Prices, retention counts, connection allowances, active-sales status across the full directory, and legal-policy rankings are not maintained here. The limited block-plan check above is separate from the full relationship inventory.
+
+When updating: record the exact source and review date, distinguish base access from the selected plan's extras, preserve unresolved conflicts, and check aliases. Keep historical announcements dated. Run `npm test`, `npm run build`, and `npm run check`; then verify lookup, backup exclusions, backbone search, provider deep links, and comparison on desktop and mobile.

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {providers, networks, providerSources} from '../src/providers.mjs';
-import {filterProviders,compareProviders} from '../src/provider-logic.mjs';
+import {filterProviders,compareProviders,connectionRows,suggestBackups} from '../src/provider-logic.mjs';
+import {backupPlans} from '../src/backup-plans.mjs';
 
 test('every relationship has a valid network and reviewable source',()=>{
   assert.equal(new Set(providers.map(p=>p.id)).size,providers.length);
@@ -49,4 +50,33 @@ test('bundled accounts are conditional and distinct from the main network',()=>{
   assert.equal(compareProviders('usenetnews','usenet-farm').state,'conditional');
   assert.equal(compareProviders('eweka','eweka').state,'same');
   assert.equal(compareProviders('','eweka').state,'empty');
+});
+test('connection view merges shared networks without merging extras or alternatives',()=>{
+  const rows=connectionRows('frugal-usenet','blocknews');
+  assert.equal(rows.length,2);
+  const main=rows.find(r=>r.network.id==='netnews');
+  assert.equal(main.left.role,'main');assert.equal(main.right.role,'main');
+  const extra=rows.find(r=>r.network.id==='abavia');
+  assert.equal(extra.left.role,'bundle');assert.equal(extra.right,null);
+  const disputed=connectionRows('newsdemon','usenetexpress');
+  assert.equal(disputed.find(r=>r.network.id==='usenetexpress').left.evidence,'conflict');
+  assert.equal(disputed.find(r=>r.network.id==='newsdemon').right,null);
+  assert.equal(connectionRows('eweka').length,1);
+  assert.deepEqual(connectionRows(''),[]);
+});
+test('backup suggestions exclude every known overlap, including bundles and disputed alternatives',()=>{
+  for(const p of providers){
+    const occupied=new Set(p.links.map(l=>l.network));
+    for(const plan of suggestBackups(p.id)){
+      assert.notEqual(plan.provider,p.id);
+      assert.ok(plan.networks.every(id=>!occupied.has(id)),`${p.name} suggested an overlapping network`);
+      assert.ok(providers.find(x=>x.id===plan.provider).links.every(l=>l.evidence==='operator'));
+    }
+  }
+  assert.ok(!suggestBackups('frugal-usenet').some(p=>p.provider==='blocknews'));
+  assert.ok(!suggestBackups('newsdemon').some(p=>p.provider==='usenetexpress'));
+  assert.deepEqual(suggestBackups('newsgroupdirect').map(p=>p.provider),['blocknews']);
+  assert.ok(suggestBackups('eweka').some(p=>p.provider==='usenet-farm'));
+  assert.deepEqual(suggestBackups(''),[]);
+  for(const plan of backupPlans){assert.equal(new URL(plan.source).protocol,'https:');assert.match(plan.reviewed,/^\d{4}-\d{2}-\d{2}$/);}
 });

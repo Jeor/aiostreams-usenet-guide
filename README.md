@@ -6,7 +6,9 @@ An independent walkthrough for setting up and tuning Usenet in AIOStreams. It co
 
 Eight chapters include 34 searchable engine settings, a browser-local connection-budget calculator, a pipeline illustration, a persistent setup checklist, and a downloadable benchmark worksheet. The site starts in dark mode; a theme switch saves an explicit light or dark preference. Grouped chapter navigation, mobile section links, and setting deep links support both sequential reading and quick lookups. Core guide content works without JavaScript. No analytics, account credentials, or affiliate links.
 
-The [provider and backbone map](https://jeor.github.io/aiostreams-usenet-guide/provider-map.html) adds a separate reference with 65 providers, 12 network labels, filtering, individual evidence links, and a two-provider comparison. Provider statements, community mappings, plan-dependent extras, and disagreements remain distinct. Network labels are not a count of independent archives. See [the data review](PROVIDER-DATA.md) for provenance and limits.
+The [provider and backbone map](https://jeor.github.io/aiostreams-usenet-guide/provider-map.html) starts with a provider lookup, a connection diagram, and an optional comparison. A searchable backbone index and expandable evidence cover 65 providers and 12 network labels. A sourced block-provider shortlist suggests candidates without mapped overlap, including plan extras and disputed alternatives. Provider statements, community mappings, bundles, and disagreements remain distinct; network labels do not prove independent archives. See [the data review](PROVIDER-DATA.md) for provenance and limits.
+
+The [small-server section](https://jeor.github.io/aiostreams-usenet-guide/tuning.html#cpu-and-cooling) adds conservative connection test points, CPU/temperature checks, and Raspberry Pi throttling commands. The worksheet records these measurements. No device benchmarks or safe connection ceilings are claimed.
 
 ## Run locally
 
@@ -26,9 +28,11 @@ Open http://127.0.0.1:4173. GitHub Actions builds and deploys `dist/` to GitHub 
 - `src/content.mjs`: chapters and source links.
 - `src/settings.mjs`: defaults, explanations, and setting tradeoffs.
 - `src/providers.mjs`: reviewed provider/network relationships and source registry.
-- `src/provider-page.mjs`: static map, directory, and research notes.
-- `src/provider-logic.mjs`: filtering and cautious overlap comparison.
-- `public/assets/provider-map.mjs`: map controls and comparison rendering.
+- `src/provider-page.mjs`: connection view, backbone index, and expandable evidence.
+- `src/provider-logic.mjs`: filtering, cautious comparison, and backup exclusions.
+- `src/backup-plans.mjs`: reviewed block-plan shortlist and operator links.
+- `public/assets/provider-map.mjs`: lookup, comparison, and backup rendering.
+- `public/assets/provider-map.css`: map-specific responsive styles.
 - `public/assets/styles.css`: responsive layout and print styles.
 - `public/assets/app.mjs`: search, checklist, and interactive tools.
 - `public/assets/theme.js`: saved theme selection before the first paint.

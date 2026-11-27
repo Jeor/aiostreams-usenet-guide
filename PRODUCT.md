@@ -10,7 +10,11 @@ The site is static and public. It takes no account credentials. All guide text i
 
 The follow-up request calls for an accuracy review, dark mode by default, and clearer navigation. Preserve the editorial typography while using a dark forest palette, an optional saved light theme, grouped chapters, visible mobile navigation at any scroll position, section jumps, and searchable links to individual settings.
 
-The provider map is a separate reference page within the same guide. It shows 65 providers and 12 network labels with source evidence, reviewed dates, plan-dependent extras, and unresolved classifications. Readers can filter the diagram, open a provider's evidence, and compare two providers. It must distinguish ownership, network access, bundles, and alternative classifications, and must not imply that labels prove independent archives. The existing eight-chapter walkthrough keeps its numbering.
+The provider map is a separate reference page within the same guide. Its connection view starts with a provider lookup and optional comparison. A compact backbone index and expandable evidence retain all 65 providers and 12 network labels without overwhelming the setup walkthrough. It distinguishes ownership, network access, bundles, and alternative classifications, and does not imply that labels prove independent archives. The existing eight-chapter walkthrough keeps its numbering.
+
+Backup suggestions use a small, sourced block-plan shortlist, exclude mapped network/family overlap (including bundles and disputed alternatives), and explain uncertainty. They are network-based candidates, not performance or price rankings. Link the choice back to AIOStreams backup settings.
+
+The connections chapter includes small-server CPU and cooling guidance: conservative starting counts, a measured test ladder, whole-host and per-core monitoring, and optional Raspberry Pi commands. Suggested values are editorial experiments, never per-model benchmarks or guaranteed safe limits. Keep advanced monitoring details optional.
 
 Research baseline: AIOStreams v2.38.1, checked November 27, 2026. Its Usenet schema matches upstream commit 89f03f6f1e6696dcee032e47c06ca5211249e776. Current official docs and original benchmark repositories supplement source verification.
 

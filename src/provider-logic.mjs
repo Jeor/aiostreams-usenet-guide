@@ -1,8 +1,30 @@
 import {networks, providers} from './providers.mjs';
+import {backupPlans} from './backup-plans.mjs';
 
 export const evidenceLabels = {operator:'Provider stated', community:'Community mapped', conflict:'Sources differ'};
 export const roleLabels = {main:'Main / mapped access', bundle:'Plan-dependent extra', alternative:'Alternative classification'};
 const networkById = new Map(networks.map(n=>[n.id,n]));
+export function suggestBackups(primaryId) {
+  const primary=providers.find(p=>p.id===primaryId);
+  if(!primary)return [];
+  // Count every mapped connection, including unactivated bundles and disputed alternatives.
+  const occupied=new Set(primary.links.map(l=>l.network));
+  const families=new Set(primary.links.map(l=>networkById.get(l.network).family).filter(Boolean));
+  return backupPlans.flatMap(plan=>{
+    const candidate=providers.find(p=>p.id===plan.provider);
+    if(!candidate||candidate.id===primary.id)return [];
+    if(candidate.links.some(l=>occupied.has(l.network)||(networkById.get(l.network).family&&families.has(networkById.get(l.network).family))))return [];
+    const main=candidate.links.filter(l=>l.role==='main'&&l.evidence==='operator');
+    if(!main.length||candidate.links.some(l=>l.evidence==='conflict'))return [];
+    return [{...plan,networks:main.map(l=>l.network),uncertain:primary.links.some(l=>l.evidence==='conflict')}];
+  });
+}
+export function connectionRows(firstId, secondId='') {
+  const first=providers.find(p=>p.id===firstId),second=providers.find(p=>p.id===secondId);
+  if(!first)return [];
+  const ids=new Set([...first.links,...(second?.links||[])].map(l=>l.network));
+  return [...ids].map(id=>({network:networkById.get(id),left:first.links.find(l=>l.network===id)||null,right:second?.links.find(l=>l.network===id)||null}));
+}
 export function providerText(provider) {
   return [provider.name, provider.url, ...provider.notes, ...provider.links.flatMap(link=>{
     const network=networkById.get(link.network);

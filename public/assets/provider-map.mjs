@@ -1,54 +1,100 @@
 import {providers,networks} from './providers.mjs';
-import {filterProviders,matchingLinks,compareProviders} from './provider-logic.mjs';
-const query=document.querySelector('#provider-query');
-const network=document.querySelector('#network-filter');
-const relationship=document.querySelector('#relationship-filter');
-const entries=[...document.querySelectorAll('[data-provider]')];
-const rows=[...document.querySelectorAll('[data-network-row]')];
-function updateMap(){
-  const matches=filterProviders(query.value,network.value,relationship.value);
-  const ids=new Set(matches.map(p=>p.id));
-  const visibleEdges=new Set(matches.flatMap(p=>matchingLinks(p,network.value,relationship.value).map(l=>`${p.id}:${l.network}`)));
-  for(const entry of entries)entry.hidden=!ids.has(entry.dataset.provider);
-  for(const row of rows){
-    let count=0;
-    for(const node of row.querySelectorAll('[data-map-node]')){
-      const show=visibleEdges.has(`${node.dataset.providerId}:${node.dataset.network}`);
-      node.hidden=!show;if(show)count++;
-    }
-    row.hidden=count===0;
-  }
-  document.querySelector('#provider-count').textContent=`${matches.length} of ${providers.length} providers shown`;
-  document.querySelector('#map-empty').hidden=matches.length!==0;
-}
-for(const field of [query,network,relationship])field.addEventListener(field===query?'input':'change',updateMap);
-document.querySelectorAll('.reset-map').forEach(button=>button.addEventListener('click',()=>{
-  query.value='';network.value='';relationship.value='';updateMap();query.focus();
-}));
-document.addEventListener('reveal-provider',()=>{query.value='';network.value='';relationship.value='';updateMap();});
-updateMap();
-
-const first=document.querySelector('#compare-first'),second=document.querySelector('#compare-second');
-const output=document.querySelector('#provider-comparison');
+import {filterProviders,compareProviders,connectionRows,suggestBackups} from './provider-logic.mjs';
+const $=s=>document.querySelector(s);
+const first=$('#compare-first'),second=$('#compare-second'),board=$('#connection-board'),output=$('#provider-comparison'),neighbors=$('#network-neighbors');
+const initialBoard=board.innerHTML;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const names=ids=>ids.map(id=>networks.find(n=>n.id===id).name).join(', ');
-function compare(){
-  const result=compareProviders(first.value,second.value);
-  output.replaceChildren();
-  const heading=document.createElement('strong');
-  const add=text=>{const p=document.createElement('p');p.textContent=text;output.append(p);};
-  output.append(heading);
-  if(result.state==='empty'){heading.textContent='Choose two providers to compare.';add('Each result uses the reviewed relationships above.');return;}
-  if(result.state==='same'){heading.textContent='These are the same provider.';add('Choose a different second provider to compare networks.');return;}
-  if(result.uncertain){heading.textContent='The sources do not settle this pairing.';add('At least one provider has conflicting network assignments. The map cannot establish whether their main archives are independent.');}
-  else if(result.state==='conditional'){heading.textContent='The selected plans determine the overlap.';add('At least one entry lists selectable or bundled networks without a single main network. Check the servers included in your specific plan.');}
-  else if(result.state==='shared'){heading.textContent='A shared main network is listed.';add(`${names(result.shared)} appears as main access for both. Expect substantial overlap; a second brand alone does not establish additional coverage.`);}
-  else if(result.state==='family'){heading.textContent='Different network labels, same broader family.';add(`${result.families.join(', ')} includes both labels. Common ownership is not proof of identical storage or of independent archives.`);}
-  else{heading.textContent='Different main network labels are listed.';add('That can be a useful starting point for a backup, but labels alone do not prove independent storage or better completion.');}
-  if(result.possible.length)add(`Additional possible overlap: ${names(result.possible)}. These connections involve a bundle, an unresolved classification, or both.`);
-  if(result.bundled)add('At least one provider has plan-dependent extras. Check the exact included accounts and endpoints; they are not assumed to be active here.');
-  add('Open both provider entries for the source and date of each relationship. This is not a speed or completion test.');
-  const links=document.createElement('div');links.className='comparison-links';
-  for(const id of [first.value,second.value]){const p=providers.find(p=>p.id===id),a=document.createElement('a');a.href=`#provider-${id}`;a.textContent=`Read ${p.name} evidence`;links.append(a);}
-  output.append(links);
+const provider=id=>providers.find(p=>p.id===id);
+const edgeKind=l=>l.evidence==='conflict'?'conflict':l.role==='bundle'?'bundle':'main';
+const edgeLabel=l=>l.evidence==='conflict'?'Sources differ':l.role==='bundle'?'Plan extra':'Main access';
+function side(link,p,position){
+  if(!p)return '';
+  if(!link)return '<div class="route-side absent '+position+'"><span class="sr-only">'+esc(p.name)+': </span><span>No listed link</span></div>';
+  return '<div class="route-side '+position+' '+edgeKind(link)+'"><span class="route-provider">'+esc(p.name)+'</span><span class="route-label">'+edgeLabel(link)+'</span><span class="route-wire" aria-hidden="true"></span></div>';
 }
-for(const field of [first,second]){field.disabled=false;field.addEventListener('change',compare);}
+function revealBoard(){
+  $('#map').scrollIntoView({block:'start',behavior:'instant'});
+  first.focus({preventScroll:true});
+}
+function renderBackups(primary){
+  const section=$('#backup-pairings');
+  section.hidden=!primary;
+  if(!primary)return;
+  const plans=suggestBackups(primary.id);
+  const row=plan=>'<li><div><strong>'+esc(plan.name)+'</strong><span>'+esc(names(plan.networks))+'</span><p>'+esc(plan.note)+'</p></div><div class="backup-actions"><button type="button" data-compare-provider="'+plan.provider+'" aria-label="Compare '+esc(primary.name)+' with '+esc(plan.name)+'">Compare</button><a href="'+esc(plan.url)+'">Block plans ↗</a></div></li>';
+  section.innerHTML='<h3>Backup blocks for '+esc(primary.name)+'</h3><p class="backup-intro">These options use a different listed network. We exclude your provider’s mapped extras and alternative assignments too.</p>'+(plans.length?'<ul class="backup-options">'+plans.slice(0,2).map(row).join('')+'</ul>':'<p>No non-overlapping option was found in this shortlist. Check your included accounts before adding another.</p>')+(plans.length>2?'<details class="more-backups"><summary>'+ (plans.length-2)+' more '+(plans.length===3?'option':'options')+'</summary><ul class="backup-options">'+plans.slice(2).map(row).join('')+'</ul></details>':'')+(plans.some(p=>p.uncertain)?'<p class="backup-caution">Your provider has disputed mappings. These suggestions avoid the reported alternatives, but confirm the relationship before buying.</p>':'')+'<details class="pairing-method"><summary>Why these pairings?</summary><p>This shortlist checks network overlap, not price or measured completion. Options are alphabetical, from four providers with published block plans. No shared label is a useful starting point, not proof of independent storage. A missing candidate may already be in your bundle.</p><p>Start with a trial or a small block and test a release that fails on your primary. Check current terms before buying. Plans reviewed November 27, 2026.</p><p>Plan sources: <a href="https://blocknews.net/faqs/">Blocknews</a> · <a href="https://usenet.farm/">Usenet.Farm</a> · <a href="https://www.usenetexpress.com/">UsenetExpress</a> · <a href="https://www.vipernews.com/">ViperNews</a>.</p></details>';
+}
+function render(){
+  const a=provider(first.value),b=provider(second.value);
+  renderBackups(a);
+  $('#reset-comparison').hidden=!a&&!b;
+  if(!a){board.innerHTML=initialBoard;output.hidden=true;neighbors.hidden=true;return;}
+  const rows=connectionRows(a.id,b?.id);
+  board.innerHTML='<div class="route-head '+(b?'':'single')+'"><span>'+esc(a.name)+'</span><span>Reported network</span>'+(b?'<span>'+esc(b.name)+'</span>':'')+'</div><div class="route-list-map">'+rows.map(r=>{
+    const shared=r.left&&r.right&&edgeKind(r.left)==='main'&&edgeKind(r.right)==='main';
+    return '<div class="connection-row '+(b?'':'single')+(shared?' shared':'')+'">'+side(r.left,a,'left')+'<div class="route-network"><span class="route-stop" aria-hidden="true"></span><strong>'+esc(r.network.name)+'</strong>'+(shared?'<small>Shared main network</small>':r.network.family?'<small>'+esc(r.network.family)+'</small>':'')+'</div>'+side(r.right,b,'right')+'</div>';
+  }).join('')+'</div>';
+  const result=compareProviders(a.id,b?.id);
+  let title,description;
+  if(!b){
+    const main=a.links.filter(l=>l.role==='main'&&l.evidence!=='conflict');
+    if(a.links.some(l=>l.evidence==='conflict')){title='The sources disagree on this provider.';description='The marked lines are competing descriptions of the same service. Ask the provider about current shared storage if that affects your backup choice.';}
+    else if(!main.length){title='Your plan determines the connections.';description='This provider lists selectable or bundled services. Check which accounts and endpoints your plan actually includes.';}
+    else {title=main.length===1?names(main.map(l=>l.network))+' is the listed main network.':'These are the listed main networks.';description=a.links.some(l=>l.role==='bundle')?'The extra connection depends on your plan. Check its activation and allowance before counting it.':'Choose a second provider to check whether it shares this network.';}
+  }else if(result.state==='same'){title='You selected the same provider twice.';description='Choose a different second provider to check its network connections.';}
+  else if(result.uncertain){title='This pairing needs a closer look.';description='At least one provider has conflicting network assignments. These sources cannot establish whether the main archives are independent.';}
+  else if(result.state==='conditional'){title='Check the networks included in your plan.';description='At least one entry lists selectable or bundled services without a single main network. Your specific accounts determine the overlap.';}
+  else if(result.state==='shared'){title='These providers share a listed main network.';description=names(result.shared)+' serves both. A second brand on that network may add little as a fill provider.';}
+  else if(result.state==='family'){title='Different labels within the same family.';description=result.families.join(', ')+' includes both. Common ownership does not prove identical storage or independent archives.';}
+  else{title='Different main network labels are listed.';description='This can be a starting point for a backup. Test missing-article recovery; different labels alone do not guarantee better completion.';}
+  let extra='';
+  if(b&&result.possible?.length)extra+='<p class="result-caution">Possible overlap: '+esc(names(result.possible))+'. This involves a plan extra or a disputed classification.</p>';
+  if(b&&result.bundled)extra+='<p class="result-caution">Plan extras are shown even when they may not be included or activated on your account.</p>';
+  const selected=[...new Set([a.id,b?.id].filter(Boolean))].map(provider);
+  output.innerHTML='<h3>'+esc(title)+'</h3><p>'+esc(description)+'</p>'+extra+'<div class="comparison-links">'+selected.map(p=>'<a href="#provider-'+p.id+'">'+esc(p.name)+' evidence</a>').join('')+'</div>';
+  output.hidden=false;
+  const main=a.links.filter(l=>l.role==='main'&&l.evidence!=='conflict').map(l=>l.network);
+  const peers=providers.filter(p=>p.id!==a.id&&p.links.some(l=>main.includes(l.network)&&l.role==='main'&&l.evidence!=='conflict'));
+  neighbors.hidden=!!b||!peers.length;
+  neighbors.innerHTML=neighbors.hidden?'':'<details><summary>Other brands on the same listed main network</summary><div>'+peers.slice(0,4).map(p=>'<button type="button" data-compare-provider="'+p.id+'">'+esc(p.name)+'</button>').join('')+'</div></details>';
+}
+for(const field of [first,second]){field.disabled=false;field.addEventListener('change',()=>{
+  // A comparison selected first becomes the initial lookup, avoiding an empty result.
+  if(!first.value&&second.value){first.value=second.value;second.value='';}
+  render();
+});}
+document.addEventListener('click',event=>{
+  const example=event.target.closest('#show-example');
+  const choose=event.target.closest('[data-choose-provider]');
+  const compare=event.target.closest('[data-compare-provider]');
+  if(example){first.value='frugal-usenet';second.value='blocknews';render();}
+  if(choose){event.preventDefault();first.value=choose.dataset.chooseProvider;second.value='';render();revealBoard();}
+  if(compare){second.value=compare.dataset.compareProvider;render();revealBoard();}
+});
+$('#reset-comparison').addEventListener('click',()=>{first.value='';second.value='';render();first.focus();});
+const query=$('#provider-query');
+const groups=[...document.querySelectorAll('[data-network-row]')];
+const priorOpen=new Map();
+let wasSearching=false;
+function updateIndex(){
+  const searching=!!query.value.trim();
+  if(searching&&!wasSearching)groups.forEach(g=>priorOpen.set(g.id,g.open));
+  const ids=new Set(filterProviders(query.value).map(p=>p.id));
+  let visible=0;
+  for(const group of groups){
+    let count=0;
+    const nodes=group.querySelectorAll('[data-map-node]');
+    for(const node of nodes){node.hidden=!ids.has(node.dataset.providerId);if(!node.hidden)count++;}
+    group.querySelector('.network-count').textContent=(searching?count+' of ':'')+nodes.length+' '+(nodes.length===1?'provider':'providers');
+    group.hidden=count===0;
+    if(count)visible++;
+    if(searching)group.open=count>0;else if(wasSearching)group.open=priorOpen.get(group.id)||false;
+  }
+  $('#provider-count').textContent=searching?ids.size+' '+(ids.size===1?'provider':'providers')+' across '+visible+' '+(visible===1?'label':'labels'):'All '+networks.length+' network labels';
+  $('#map-empty').hidden=visible!==0;
+  wasSearching=searching;
+}
+query.addEventListener('input',updateIndex);
+$('#clear-index').addEventListener('click',()=>{query.value='';updateIndex();query.focus();});
+render();

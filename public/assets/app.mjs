@@ -98,8 +98,17 @@ function revealAnchor() {
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const target = document.getElementById(id);
-  if (!target?.matches('[data-setting], [data-provider]')) return;
-  if (target.matches('[data-provider]') && target.hidden) document.dispatchEvent(new Event('reveal-provider'));
+  if (!target) return;
+  let parent = target.parentElement, revealed = false;
+  while (parent) {
+    if (parent.matches('details') && !parent.open) { parent.open = true; revealed = true; }
+    parent = parent.parentElement;
+  }
+  if (!target.matches('[data-setting], [data-provider]')) {
+    if (target.matches('details')) { target.open = true; revealed = true; }
+    if (revealed) requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
+    return;
+  }
   const query = document.querySelector('#settings-query');
   if (query) { query.value = ''; query.dispatchEvent(new Event('input')); }
   target.hidden = false;
@@ -112,8 +121,9 @@ function revealAnchor() {
 addEventListener('hashchange', revealAnchor);
 document.addEventListener('click', event => {
   const link=event.target.closest('a');
-  if(!link||!link.hash||link.pathname!==location.pathname||link.hash!==location.hash)return;
-  if(document.getElementById(link.hash.slice(1))?.matches('[data-provider]'))revealAnchor();
+  if(!link||link.hasAttribute('data-choose-provider')||!link.hash||link.pathname!==location.pathname||link.hash!==location.hash)return;
+  const target=document.getElementById(link.hash.slice(1));
+  if(target?.matches('details')||target?.closest('details'))revealAnchor();
 });
 document.querySelector('.mobile-toc nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) document.querySelector('.mobile-toc').open = false;
