@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T21:08:10.176Z",
+  "title": "Design System: AIOStreams Usenet guide",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f7f6f0",
+        "tonalRamp": [
+          "oklch(15.00% 0.00801 98.88)",
+          "oklch(26.43% 0.00801 98.88)",
+          "oklch(37.86% 0.00801 98.88)",
+          "oklch(49.29% 0.00801 98.88)",
+          "oklch(60.71% 0.00801 98.88)",
+          "oklch(72.14% 0.00801 98.88)",
+          "oklch(83.57% 0.00801 98.88)",
+          "oklch(95.00% 0.00801 98.88)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Green Ink",
+        "canonical": "#202c29",
+        "tonalRamp": [
+          "oklch(15.00% 0.01735 177.97)",
+          "oklch(26.43% 0.01735 177.97)",
+          "oklch(37.86% 0.01735 177.97)",
+          "oklch(49.29% 0.01735 177.97)",
+          "oklch(60.71% 0.01735 177.97)",
+          "oklch(72.14% 0.01735 177.97)",
+          "oklch(83.57% 0.01735 177.97)",
+          "oklch(95.00% 0.01735 177.97)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet Sage Ink",
+        "canonical": "#5c6862",
+        "tonalRamp": [
+          "oklch(15.00% 0.01742 164.21)",
+          "oklch(26.43% 0.01742 164.21)",
+          "oklch(37.86% 0.01742 164.21)",
+          "oklch(49.29% 0.01742 164.21)",
+          "oklch(60.71% 0.01742 164.21)",
+          "oklch(72.14% 0.01742 164.21)",
+          "oklch(83.57% 0.01742 164.21)",
+          "oklch(95.00% 0.01742 164.21)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Forest Green",
+        "canonical": "#245c46",
+        "tonalRamp": [
+          "oklch(15.00% 0.06996 164.66)",
+          "oklch(26.43% 0.06996 164.66)",
+          "oklch(37.86% 0.06996 164.66)",
+          "oklch(49.29% 0.06996 164.66)",
+          "oklch(60.71% 0.06996 164.66)",
+          "oklch(72.14% 0.06996 164.66)",
+          "oklch(83.57% 0.06996 164.66)",
+          "oklch(95.00% 0.06996 164.66)"
+        ]
+      },
+      "soft": {
+        "role": "primary",
+        "displayName": "Pale Sage",
+        "canonical": "#e5ede5",
+        "tonalRamp": [
+          "oklch(15.00% 0.01362 145.47)",
+          "oklch(26.43% 0.01362 145.47)",
+          "oklch(37.86% 0.01362 145.47)",
+          "oklch(49.29% 0.01362 145.47)",
+          "oklch(60.71% 0.01362 145.47)",
+          "oklch(72.14% 0.01362 145.47)",
+          "oklch(83.57% 0.01362 145.47)",
+          "oklch(95.00% 0.01362 145.47)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Pale Sage Rule",
+        "canonical": "#dce1d9",
+        "tonalRamp": [
+          "oklch(15.00% 0.01200 133.38)",
+          "oklch(26.43% 0.01200 133.38)",
+          "oklch(37.86% 0.01200 133.38)",
+          "oklch(49.29% 0.01200 133.38)",
+          "oklch(60.71% 0.01200 133.38)",
+          "oklch(72.14% 0.01200 133.38)",
+          "oklch(83.57% 0.01200 133.38)",
+          "oklch(95.00% 0.01200 133.38)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Ochre Caution",
+        "canonical": "#7a5017",
+        "tonalRamp": [
+          "oklch(15.00% 0.08979 69.77)",
+          "oklch(26.43% 0.08979 69.77)",
+          "oklch(37.86% 0.08979 69.77)",
+          "oklch(49.29% 0.08979 69.77)",
+          "oklch(60.71% 0.08979 69.77)",
+          "oklch(72.14% 0.08979 69.77)",
+          "oklch(83.57% 0.08979 69.77)",
+          "oklch(95.00% 0.08979 69.77)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Burnt Clay Focus",
+        "canonical": "#a55325",
+        "tonalRamp": [
+          "oklch(15.00% 0.12298 47.15)",
+          "oklch(26.43% 0.12298 47.15)",
+          "oklch(37.86% 0.12298 47.15)",
+          "oklch(49.29% 0.12298 47.15)",
+          "oklch(60.71% 0.12298 47.15)",
+          "oklch(72.14% 0.12298 47.15)",
+          "oklch(83.57% 0.12298 47.15)",
+          "oklch(95.00% 0.12298 47.15)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Chapter Display",
+        "purpose": "Chapter titles."
+      },
+      "display-home": {
+        "displayName": "Opening Display",
+        "purpose": "The opening page title."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Second-level section headings."
+      },
+      "title": {
+        "displayName": "Topic Title",
+        "purpose": "Third-level section headings."
+      },
+      "body": {
+        "displayName": "Reading Text",
+        "purpose": "Article prose and lists, capped at 72ch."
+      },
+      "label": {
+        "displayName": "Navigation Label",
+        "purpose": "The chapter-rail title."
+      },
+      "mono": {
+        "displayName": "Configuration Text",
+        "purpose": "Inline code; smaller contextual variants display defaults."
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-modal",
+        "value": "0 20px 70px #172c222b",
+        "purpose": "The sole elevated surface: modal search."
+      }
+    ],
+    "motion": [
+      {
+        "name": "route-arrow",
+        "value": "transform .18s ease-out",
+        "purpose": "Moves a hovered route-link arrow 5px right."
+      },
+      {
+        "name": "anchor-scroll",
+        "value": "smooth",
+        "purpose": "In-page scrolling; restored to auto with reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none; animation: none; scroll-behavior: auto",
+        "purpose": "Applied when prefers-reduced-motion is reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-mobile-max",
+        "value": "540px"
+      },
+      {
+        "name": "single-column-max",
+        "value": "900px"
+      },
+      {
+        "name": "two-column-max",
+        "value": "1250px"
+      },
+      {
+        "name": "wide-desktop-min",
+        "value": "1600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The direct next action in the guide.",
+      "html": "<button class=\"ds-button-primary\">Start the guide <span aria-hidden=\"true\">→</span></button>",
+      "css": ".ds-button-primary{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid transparent;border-radius:7px;padding:11px 18px;font-size:14px;font-weight:550;line-height:1.5;text-decoration:none;cursor:pointer;background:var(--accent,#245c46);color:var(--surface,#ffffff)}.ds-button-primary:hover{background:#194b37}.ds-button-primary:disabled{cursor:default;opacity:.5}.ds-button-primary span{font-size:20px;font-weight:400}.ds-button-primary:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A supporting action alongside the primary reading route.",
+      "html": "<button class=\"ds-button-secondary\">Compare the options</button>",
+      "css": ".ds-button-secondary{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid transparent;border-radius:7px;padding:11px 18px;font-size:14px;font-weight:550;line-height:1.5;text-decoration:none;cursor:pointer;background:transparent;border-color:#b9c6b9;color:var(--accent,#245c46)}.ds-button-secondary:hover{background:var(--soft,#e5ede5)}.ds-button-secondary:disabled{cursor:default;opacity:.5}.ds-button-secondary:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+    },
+    {
+      "name": "Number Field",
+      "kind": "input",
+      "refersTo": "input-number",
+      "description": "A labeled, tabular-number input for the connection budget.",
+      "html": "<label class=\"ds-number-label\">Account connection limit<input class=\"ds-number-input\" type=\"number\" min=\"0\" value=\"30\"></label>",
+      "css": ".ds-number-label{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);font-size:12px;line-height:1.7;color:var(--muted,#5c6862);display:flex;flex-direction:column;gap:6px;max-width:240px}.ds-number-input{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);width:100%;min-width:0;border:1px solid #b7c1b3;border-radius:6px;padding:10px 12px;background:var(--surface,#ffffff);color:var(--ink,#202c29);font-size:19px;font-variant-numeric:tabular-nums;caret-color:var(--accent,#245c46)}.ds-number-input:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:2px}"
+    },
+    {
+      "name": "Chapter Navigation",
+      "kind": "nav",
+      "refersTo": "chapter-navigation",
+      "description": "A numbered chapter rail with an explicit current page.",
+      "html": "<nav class=\"ds-chapter-nav\" aria-label=\"Example chapters\"><a href=\"#start\" aria-current=\"page\"><span class=\"ds-chapter-number\">01</span><span>Start here</span></a><a href=\"#settings\"><span class=\"ds-chapter-number\">02</span><span>Settings</span></a></nav>",
+      "css": ".ds-chapter-nav{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);display:flex;flex-direction:column;gap:5px;max-width:238px;font-size:13px}.ds-chapter-nav a{display:flex;align-items:center;gap:11px;padding:10px;color:var(--muted,#5c6862);text-decoration:none;border-radius:6px;line-height:1.5}.ds-chapter-nav a:hover{color:var(--ink,#202c29);background:#eeefe7}.ds-chapter-nav a[aria-current]{background:var(--soft,#e5ede5);color:var(--accent,#245c46);font-weight:650}.ds-chapter-number{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85;min-width:18px}.ds-chapter-nav a:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+    },
+    {
+      "name": "Editorial Note",
+      "kind": "card",
+      "refersTo": "note",
+      "description": "A flat, softly filled explanation within the reading column.",
+      "html": "<aside class=\"ds-note\"><strong>A good first setup</strong><p>One provider. One indexer. A known-good release.</p></aside>",
+      "css": ".ds-note{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);background:#edeedf;color:var(--ink,#202c29);padding:22px 25px;border-radius:9px;max-width:600px}.ds-note>strong{font-size:14px;font-weight:650}.ds-note p{font-size:14px;line-height:1.7;margin:7px 0 0;color:#3b4b3d}"
+    },
+    {
+      "name": "Setting Disclosure",
+      "kind": "custom",
+      "description": "A native disclosure showing a label and default before the explanation.",
+      "html": "<details class=\"ds-setting\"><summary><span class=\"ds-setting-label\"><small>Playback</small><strong>Example setting</strong></span><span class=\"ds-default\">Default</span></summary><div class=\"ds-setting-body\"><p>The explanation, starting point, and tradeoff appear here.</p></div></details>",
+      "css": ".ds-setting{font-family:var(--sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);border-bottom:1px solid var(--line,#dce1d9);color:var(--ink,#202c29);max-width:650px}.ds-setting summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:17px 3px}.ds-setting summary::-webkit-details-marker{display:none}.ds-setting summary:after{content:\"+\";font-size:21px;font-weight:300;line-height:1;width:14px;text-align:center}.ds-setting[open] summary:after{content:\"−\"}.ds-setting-label{flex:1}.ds-setting small{display:block;font-size:10px;color:var(--muted,#5c6862);margin-bottom:3px}.ds-setting strong{display:block;font-weight:550;font-size:15px;line-height:1.5}.ds-default{font-family:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);font-size:10px;color:var(--accent,#245c46);max-width:38%;overflow-wrap:anywhere;text-align:right}.ds-setting-body{padding:0 3px 23px;max-width:72ch}.ds-setting-body p{font-size:14px;margin:12px 0;line-height:1.75}.ds-setting[open]{background:#f0f2e9}.ds-setting[open] summary,.ds-setting[open] .ds-setting-body{padding-left:14px;padding-right:14px}.ds-setting summary:hover{color:var(--accent,#245c46)}.ds-setting summary:focus-visible{outline:3px solid var(--focus,#a55325);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editorial Field Guide",
+    "overview": "The guide is a quiet reading environment built from warm paper, forest-green accents, and generous editorial spacing. Newsreader headings lend the pages a book-like character, while neutral system text keeps technical explanations and controls clear.\n\nRead mode governs the system. Chapter navigation and contextual links support a continuous reading column; the small tuning tools belong within that column. Flat, softly bounded surfaces distinguish explanations and controls without turning the guide into a dashboard.",
+    "keyCharacteristics": [
+      "Warm paper and forest-green navigation accents.",
+      "Serif display typography with neutral sans-serif reading text.",
+      "A persistent chapter rail and contextual table of contents on wide screens.",
+      "Restrained, useful diagrams and small tools embedded in semantic static pages.",
+      "Visible keyboard focus, reduced-motion support, and a dedicated print layout."
+    ],
+    "rules": [
+      {
+        "name": "The Meaningful Accent Rule",
+        "body": "Use green to identify a link, selected destination, action, or explanatory emphasis. Preserve a visible outline for keyboard focus instead of relying on color alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Voice Rule",
+        "body": "Keep serif type for chapter titles, section headings, and the calculator result. Use sans-serif for controls and explanations, and monospace only where the content benefits from technical notation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Surface Rule",
+        "body": "Keep ordinary reading content and embedded tools flat. Reserve the existing shadow and backdrop treatment for modal search.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the warm paper, forest-green accents, and serif/sans-serif reading hierarchy.",
+      "**Do** keep prose within the established reading measure and let long tables scroll within their containers.",
+      "**Do** use semantic headings, labeled native controls, visible keyboard focus, and text alongside status colors.",
+      "**Do** retain the single-column mobile reading flow, reduced-motion behavior, and print treatment.",
+      "**Do** keep explanatory diagrams and small tools connected to the surrounding guide text."
+    ],
+    "donts": [
+      "**Don't** add shadows to ordinary notes, tables, worksheets, or tools.",
+      "**Don't** introduce scroll-triggered entrances or make guide text depend on JavaScript.",
+      "**Don't** use sequence numbers as decorative metrics.",
+      "**Don't** replace practical diagrams with stock imagery, promotional claims, or affiliate decoration."
+    ]
+  }
+}
