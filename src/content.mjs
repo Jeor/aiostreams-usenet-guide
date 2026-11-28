@@ -75,7 +75,7 @@ export const chapters = [
         <a href="engine.html"><span><strong>Looking up a setting</strong><small>Defaults, plain-language explanations, and tradeoffs.</small></span><span aria-hidden="true">&rarr;</span></a>
         <a href="testing.html#troubleshooting"><span><strong>Something is broken</strong><small>Start with the symptom and isolate the cause.</small></span><span aria-hidden="true">&rarr;</span></a>
       </div>
-      <p class="small">AIOStreams changes over time. Check your installed version if a label or default differs. This guide is maintained independently and is not an official AIOStreams publication.</p>`
+      <p class="small">AIOStreams changes over time. Check your installed version if a label or default differs.</p>`
   },
   {
     id: 'provider', nav: 'Connect your provider', title: 'Give AIOStreams a provider.',
@@ -366,6 +366,6 @@ vcgencmd measure_clock arm</code></pre>
       <h2 id="maintenance">Version notes and corrections</h2>
       <p>Last researched November 27, 2026. The engine settings were checked against AIOStreams <strong>v2.38.1</strong> and upstream commit <code>89f03f6</code>; their Usenet schemas matched. External documentation can change independently.</p>
       <p>This guide's test sequences are suggestions, not measured results or upstream defaults. It contains no affiliate links. Use the ${link('https://github.com/Jeor/aiostreams-usenet-guide/issues', 'GitHub issue tracker')} to report a changed setting or a broken link. Include the version and a supporting source.</p>
-      <p>Written with the editorial guidance in ${link('https://github.com/blader/humanizer', 'blader/humanizer')}. AIOStreams and the linked projects belong to their respective maintainers.</p>`
+      `
   },
 ].sort((a, b) => chapterOrder.indexOf(a.id) - chapterOrder.indexOf(b.id));

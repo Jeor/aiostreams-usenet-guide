@@ -49,6 +49,4 @@ The suggested test points are editorial examples, not measured performance resul
 
 See [the accuracy review](ACCURACY.md) for the follow-up findings, corrections, and review limits.
 
-Writing follows [blader/humanizer](https://github.com/blader/humanizer). The prior discussion supplied research leads; claims were checked against primary sources. No personal account data or chat transcript is published.
-
-The original guide and site code are MIT licensed. The bundled Newsreader font is distributed under its [SIL Open Font License](public/assets/OFL-Newsreader.txt). Linked projects and their trademarks belong to their maintainers. This is not an official AIOStreams publication.
+The original guide and site code are MIT licensed. The bundled Newsreader font is distributed under its [SIL Open Font License](public/assets/OFL-Newsreader.txt).
